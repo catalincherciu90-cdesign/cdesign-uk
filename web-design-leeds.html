@@ -31,7 +31,7 @@
   "url": "https://c-designs.uk",
   "image": "https://c-designs.uk/logo-c-design.png",
   "telephone": "+44 7312 799449",
-  "areaServed": "Leeds",
+  "areaServed": {"@type": "City", "name": "Leeds", "containedInPlace": {"@type": "AdministrativeArea", "name": "West Yorkshire"}},
   "description": "C Design is a UK web studio building modern, fast, affordable websites for businesses in Leeds and across Yorkshire, with honest fixed pricing and ongoing support.",
   "priceRange": "££",
   "sameAs": ["https://share.google/K7457gQlgywRBYCby"]
@@ -42,7 +42,7 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "serviceType": "Web Design",
-  "areaServed": "Leeds",
+  "areaServed": {"@type": "City", "name": "Leeds", "containedInPlace": {"@type": "AdministrativeArea", "name": "West Yorkshire"}},
   "provider": {
     "@type": "Organization",
     "name": "C Design",
@@ -55,6 +55,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {"@type":"Question","name":"Which parts of Leeds do you cover?","acceptedAnswer":{"@type":"Answer","text":"All of it — from the city centre and Wellington Place to Headingley, Chapel Allerton, Horsforth, Roundhay, Morley and Pudsey, plus nearby Bradford, Wakefield and Harrogate. Most of the work is done by phone, email and video call, so where you are in Leeds is never a problem."}},
     {
       "@type": "Question",
       "name": "Do you work with businesses in Leeds?",
@@ -343,11 +344,36 @@
     </div>
   </section>
 
+  <!-- Local areas & sectors (Leeds) -->
+  <section class="cat">
+    <div class="cat-inner">
+      <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg></div><h2>Areas we cover in Leeds</h2></div>
+      <p class="cat-intro">Leeds is Yorkshire's business capital — from the financial and legal firms around Wellington Place and the city centre to the independent shops, salons and trades out in the suburbs. We build websites for businesses right across the city and the wider West Yorkshire area.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 34px;">
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">City Centre</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Headingley</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Chapel Allerton</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Horsforth</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Roundhay</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Kirkstall</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Morley</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Pudsey</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Wetherby</span>
+      </div>
+      <div class="svc-cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+        <div class="svc-card"><div class="chk">✓</div><h3>Professional & financial services</h3><p>Smart, credible websites for the solicitors, accountants and consultants that fill Leeds' city centre and Wellington Place.</p></div>
+        <div class="svc-card"><div class="chk">✓</div><h3>Independent retail & hospitality</h3><p>Shops, cafés and bars in Headingley, Chapel Allerton and the Calls that need to look as good online as they do on the street.</p></div>
+        <div class="svc-card"><div class="chk">✓</div><h3>Trades & home services</h3><p>Builders, electricians and plumbers across the Leeds suburbs who want to be the first name local customers find on Google.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="cat cat-center">
     <div class="cat-inner">
       <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.5 1.5c0 1.7-2 2-2 3.5M12 17h.01"/></svg></div><h2>Web design in Leeds — FAQs</h2></div>
       <div class="faq-list">
+        <div class="faq-item"><h3>Which parts of Leeds do you cover?</h3><p>All of it — from the city centre and Wellington Place to Headingley, Chapel Allerton, Horsforth, Roundhay, Morley and Pudsey, plus nearby Bradford, Wakefield and Harrogate. Most of the work is done by phone, email and video call, so where you are in Leeds is never a problem.</p></div>
         <div class="faq-item">
           <h3>Do you work with businesses in Leeds?</h3>
           <p>Yes. We work with businesses right across Leeds and the wider Yorkshire area, including Bradford, Wakefield and Harrogate. Whether you're a shop in the city centre, a trade in Headingley or a growing firm out towards Wetherby, we build websites that bring in local enquiries. Most of the process is handled by phone, email and video call, so it's quick and easy wherever you're based.</p>

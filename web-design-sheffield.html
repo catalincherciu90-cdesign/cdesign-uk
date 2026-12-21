@@ -173,7 +173,7 @@
   "url": "https://c-designs.uk",
   "telephone": "+44 7312 799449",
   "priceRange": "££",
-  "areaServed": "Sheffield",
+  "areaServed": {"@type": "City", "name": "Sheffield", "containedInPlace": {"@type": "AdministrativeArea", "name": "South Yorkshire"}},
   "description": "Web design and development studio serving Sheffield and South Yorkshire — fast, mobile-friendly websites, e-commerce and web apps.",
   "sameAs": ["https://share.google/K7457gQlgywRBYCby"]
 }
@@ -189,7 +189,7 @@
     "url": "https://c-designs.uk",
     "telephone": "+44 7312 799449"
   },
-  "areaServed": "Sheffield"
+  "areaServed": {"@type": "City", "name": "Sheffield", "containedInPlace": {"@type": "AdministrativeArea", "name": "South Yorkshire"}}
 }
 </script>
 <script type="application/ld+json">
@@ -197,6 +197,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {"@type":"Question","name":"Which parts of Sheffield do you cover?","acceptedAnswer":{"@type":"Answer","text":"Everywhere from the city centre and Kelham Island to Ecclesall Road, Hillsborough, Crookes and Nether Edge, plus nearby Rotherham, Barnsley, Chesterfield and Doncaster. The whole process works by phone, email and video call, so your location in Sheffield is never an issue."}},
     {
       "@type": "Question",
       "name": "How much does web design in Sheffield cost?",
@@ -347,11 +348,35 @@
     </div>
   </section>
 
+  <!-- Local areas & sectors (Sheffield) -->
+  <section class="cat">
+    <div class="cat-inner">
+      <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg></div><h2>Areas we cover in Sheffield</h2></div>
+      <p class="cat-intro">Sheffield blends a proud manufacturing heritage with a fast-growing creative and independent scene — from the makers around Kelham Island to the cafés and shops along Ecclesall Road. We build websites for businesses across the city and South Yorkshire.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 34px;">
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">City Centre</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Kelham Island</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Ecclesall Road</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Hillsborough</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Crookes</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Broomhill</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Nether Edge</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Meadowhall</span>
+      </div>
+      <div class="svc-cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+        <div class="svc-card"><div class="chk">✓</div><h3>Manufacturing & engineering</h3><p>Clear, professional websites for the engineering and metalwork firms Sheffield is known for, built to win B2B enquiries.</p></div>
+        <div class="svc-card"><div class="chk">✓</div><h3>Creative & independent</h3><p>Studios, makers and independents around Kelham Island and Ecclesall Road that need a site with real personality.</p></div>
+        <div class="svc-card"><div class="chk">✓</div><h3>Hospitality & trades</h3><p>Cafés, bars and local trades that live on being found quickly by nearby customers on Google.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="cat">
     <div class="cat-inner">
       <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3M12 17h.01"/></svg></div><h2>Sheffield web design — FAQs</h2></div>
       <div class="faq-wrap">
+        <div class="faq-item"><h3>Which parts of Sheffield do you cover?</h3><p>Everywhere from the city centre and Kelham Island to Ecclesall Road, Hillsborough, Crookes and Nether Edge, plus nearby Rotherham, Barnsley, Chesterfield and Doncaster. The whole process works by phone, email and video call, so your location in Sheffield is never an issue.</p></div>
         <div class="faq-item"><h3>How much does web design in Sheffield cost?</h3><p>Our Sheffield websites start from £300 for a smart brochure site, with most small-business projects landing in the £300–£1,500+VAT range depending on pages and features. E-commerce and custom web apps are quoted individually. You always get a fixed price up front — no surprises.</p></div>
         <div class="faq-item"><h3>How long does it take to build a website for my Sheffield business?</h3><p>Most standard brochure sites go live in around 14 days once we have your content and branding. Larger e-commerce and bespoke builds take longer, and we'll give you a clear timeline before we start.</p></div>
         <div class="faq-item"><h3>Do you only work with businesses in Sheffield city centre?</h3><p>Not at all. We work with businesses right across Sheffield and the wider South Yorkshire area, including Rotherham, Barnsley and Doncaster. Most of our work is done remotely, and we're happy to arrange a call or meeting when it helps.</p></div>
