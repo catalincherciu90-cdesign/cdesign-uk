@@ -2,6 +2,124 @@ function escHtml(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+// ── Runtime footer unification (single source of truth) ──────────────
+// The canonical footer is injected into every HTML page that has a
+// <footer class="site-footer"> — edit it here once and it changes everywhere.
+const CANONICAL_FOOTER_INNER = `
+    <div class="footer-inner">
+      <div class="f-brand">
+        <img src="/logo-c-design.webp" alt="C Design">
+        <p>A UK web studio building modern, fast websites and apps that turn visitors into customers — with honest, fixed pricing.</p>
+        <div class="f-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-8h2.7l.4-3H13V9.2c0-.9.3-1.5 1.6-1.5H16V5.1C15.7 5 14.7 5 13.6 5 11.2 5 9.7 6.4 9.7 9v2H7v3h2.7v8z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.5.2.9.5 1.3.9.4.4.7.8.9 1.3.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.5-.5.9-.9 1.3-.4.4-.8.7-1.3.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4a3.5 3.5 0 0 1-1.3-.9 3.5 3.5 0 0 1-.9-1.3c-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.5.5-.9.9-1.3.4-.4.8-.7 1.3-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1 0 12 18.6 6.6 6.6 0 0 0 12 5.4zm0 10.9a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6zm6.8-11.2a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.9 8.4H3.6V21h3.3zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM21 21h-3.3v-6.2c0-1.5 0-3.4-2-3.4s-2.4 1.6-2.4 3.3V21h-3.3V8.4h3.2v1.7h.1c.4-.8 1.5-1.7 3.1-1.7 3.3 0 3.9 2.2 3.9 5z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L21.7 21h-6l-4.7-6.1L5.6 21h-3l7-8L2.6 3h6.1l4.2 5.6zM16.4 19.2h1.7L7.7 4.7H5.9z"/></svg></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Services</h4>
+        <a href="/complete-digitisation">✨ Complete Package</a>
+        <a href="/services/website-design">Website Design</a>
+        <a href="/services/ecommerce">E-commerce</a>
+        <a href="/services/web-apps">Custom Web Apps</a>
+        <a href="/services/seo">SEO &amp; Local SEO</a>
+        <a href="/services/social-media">Social Media</a>
+      </div>
+      <div class="f-col">
+        <h4>Company</h4>
+        <a href="/#about">About Us</a>
+        <a href="/pricing">Plans &amp; Pricing</a>
+        <a href="/blog">Blog</a>
+        <a href="/get-online">Get Online</a>
+        <a href="/get-seen">Get Seen</a>
+        <a href="/work-smarter">Work Smarter</a>
+        <a href="/keep-it-running">Keep It Running</a>
+      </div>
+      <div class="f-col">
+        <h4>Areas we cover</h4>
+        <a href="/web-design-leeds">Leeds</a>
+        <a href="/web-design-sheffield">Sheffield</a>
+        <a href="/web-design-nottingham">Nottingham</a>
+        <a href="/web-design-derby">Derby</a>
+        <a href="/web-design-blackburn">Blackburn</a>
+        <a href="/web-design-preston">Preston</a>
+        <a href="/web-design-manchester">Manchester</a>
+        <a href="/web-design-liverpool">Liverpool</a>
+        <a href="/web-design-bradford">Bradford</a>
+        <a href="/web-design-bolton">Bolton</a>
+        <a href="/web-design-burnley">Burnley</a>
+        <a href="/web-design-wakefield">Wakefield</a>
+      </div>
+      <div class="f-col">
+        <h4>Get in touch</h4>
+        <a href="tel:+447312799449"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg> +44 7312 799449</a>
+        <a href="#contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z"/></svg> Send a message</a>
+        <a href="mailto:office@c-designs.uk"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> office@c-designs.uk</a>
+        <a href="https://share.google/K7457gQlgywRBYCby" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg> Find us on Google</a>
+        <div class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg> Mon – Fri · 9:00 – 18:00</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 C Design. All rights reserved.</span>
+      <span><a href="/privacy-policy">Privacy Policy</a></span>
+    </div>
+  `;
+
+// Inject the canonical footer + nav into any HTML page that has them.
+// Single source of truth — edit CANONICAL_FOOTER_INNER / canonicalNavMenu
+// once and it changes across the whole site. Fail-safe: on any error the
+// original response is returned unchanged.
+function unifyShell(resp, path) {
+  try {
+    const ct = resp.headers.get('Content-Type') || '';
+    if (!ct.includes('text/html')) return resp;
+    return new HTMLRewriter()
+      .on('footer.site-footer', { element(el) { el.setInnerContent(CANONICAL_FOOTER_INNER, { html: true }); } })
+      .on('nav.nav-menu', { element(el) { el.setInnerContent(canonicalNavMenu(path), { html: true }); } })
+      .on('nav.mobile-menu', { element(el) { el.setInnerContent(CANONICAL_MOBILE_MENU, { html: true }); } })
+      .transform(resp);
+  } catch (e) { return resp; }
+}
+
+
+// Canonical mobile menu. Keeps id="mmClose" so each page's existing
+// open/close JS keeps working; links mirror the desktop nav.
+const CANONICAL_MOBILE_MENU = `
+    <button class="mm-close" id="mmClose" aria-label="Close menu">&times;</button>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/complete-digitisation">Package</a>
+    <a href="/pricing">Plans &amp; Pricing</a>
+    <a href="/#about">About Us</a>
+    <a href="/blog">Blog</a>
+    <a href="#contact">Contact Us</a>
+    <a href="/pricing" class="btn-quote">Get Started</a>
+  `;
+
+// ── Nav menu with automatic active state ──
+function navActive(path) {
+  if (path === '/' || path === '/index.html') return 'home';
+  if (path === '/services' || path.startsWith('/services/')) return 'services';
+  if (path === '/complete-digitisation') return 'package';
+  if (path === '/pricing') return 'pricing';
+  if (path === '/blog' || path.startsWith('/blog/')) return 'blog';
+  return '';
+}
+
+function canonicalNavMenu(path) {
+  const a = navActive(path);
+  const c = (k) => (a === k ? ' class="active"' : '');
+  return `
+        <a href="/"${c('home')}>Home</a>
+        <a href="/services"${c('services')}>Services</a>
+        <a href="/complete-digitisation"${c('package')}>Package</a>
+        <a href="/pricing"${c('pricing')}>Plans &amp; Pricing</a>
+        <a href="/#about">About Us</a>
+        <a href="/blog"${c('blog')}>Blog</a>
+      `;
+}
+
 function sanitizeHtml(html) {
   if (!html) return '';
   // Allow basic formatting tags only
@@ -2471,6 +2589,39 @@ export default {
 
     if (request.method === 'OPTIONS') return new Response(null, { headers: getCors(request) });
 
+    // ── PORTFOLIO THUMBNAILS (/work/<slug>.jpg) ───────────────────
+    // Serve the real hero photo of each live demo as the gallery thumbnail.
+    // Cloudflare's edge fetches the Unsplash source (cropped to the card
+    // ratio) and caches it; if anything fails we fall through to the static
+    // placeholder file so the gallery never breaks.
+    if ((request.method === 'GET' || request.method === 'HEAD') && path.startsWith('/work/') && path.endsWith('.jpg')) {
+      const WORK_PHOTOS = {
+        'bella-cucina': 'photo-1414235077428-338989a2e8c0',
+        'urban-threads': 'photo-1483985988355-763728e1935b',
+        'brightsmile-dental': 'photo-1629909613654-28e377c37b09',
+        'my-barbershop': 'photo-1503951914875-452162b0f3f1',
+        'my-gym': 'photo-1534438327276-14e5300c3a48',
+        'my-law-firm': 'photo-1589829545856-d10d557cf95f',
+        'my-construction': 'photo-1541888946425-d81bb19240f5',
+        'my-estate-agency': 'photo-1512917774080-9991f1c4c750',
+        'my-spa': 'photo-1540555700478-4be289fbecef',
+      };
+      const slug = path.slice(6, -4);
+      const pid = WORK_PHOTOS[slug];
+      if (pid) {
+        try {
+          const src = `https://images.unsplash.com/${pid}?auto=format&fit=crop&crop=entropy&w=1000&h=633&q=72`;
+          const up = await fetch(src, { cf: { cacheEverything: true, cacheTtl: 2592000 } });
+          if (up.ok) {
+            const h = new Headers();
+            h.set('Content-Type', up.headers.get('Content-Type') || 'image/jpeg');
+            h.set('Cache-Control', 'public, max-age=2592000, immutable');
+            return new Response(request.method === 'HEAD' ? null : up.body, { status: 200, headers: h });
+          }
+        } catch { /* fall through to static placeholder */ }
+      }
+    }
+
     // Authenticated identity (master token or session token), or null. Used by all admin routes.
     const authed = await getAuth(url, env, request);
 
@@ -2527,7 +2678,7 @@ export default {
     if (path === '/blog' || path === '/blog/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/blog.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     if (/^\/blog\/[^/]+$/.test(path) && request.method === 'GET') {
@@ -2561,7 +2712,7 @@ export default {
         if (demo.kind === 'html') {
           const html = await env.PROGRAMARI.get('__demo_html__' + demo.id);
           if (html == null) return notFound();
-          return new Response(html, { headers: { 'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'public,max-age=120' } });
+          return new Response(html, { headers: { 'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'public,max-age=120', 'Content-Security-Policy': "sandbox allow-scripts allow-forms allow-popups allow-modals allow-popups-to-escape-sandbox" } });
         }
 
         // Custom uploaded ZIP site (multi-file)
@@ -2577,7 +2728,10 @@ export default {
           if (!entry) return notFound();
           const bytes = await zipExtract(zipBuf, entry);
           if (!bytes) return notFound();
-          return new Response(bytes, { headers: { 'Content-Type': ctypeFor(fileName), 'Cache-Control': 'public,max-age=120' } });
+          const zct = ctypeFor(fileName);
+          const zhdrs = { 'Content-Type': zct, 'Cache-Control': 'public,max-age=120' };
+          if (zct.includes('text/html')) zhdrs['Content-Security-Policy'] = "sandbox allow-scripts allow-forms allow-popups allow-modals allow-popups-to-escape-sandbox";
+          return new Response(bytes, { headers: zhdrs });
         }
 
         // AI-generated demo — load any uploaded photos first (applies to every layout)
@@ -2605,7 +2759,7 @@ export default {
     if (path === '/services' || path === '/services/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/services.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     // Dedicated SEO service landing pages: /services/<slug>
@@ -2615,7 +2769,7 @@ export default {
       if (SERVICE_PAGES.includes(slug)) {
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/services/' + slug + '.html';
-        return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+        return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
       }
     }
 
@@ -2626,20 +2780,20 @@ export default {
       if (BUNDLE_PAGES.includes(slug)) {
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/' + slug + '.html';
-        return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+        return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
       }
     }
 
     if (path === '/pricing' || path === '/pricing/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/pricing.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     if (path === '/demos' || path === '/demos/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/demos.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     // £200 Launch Offer retired — send any old links/ads to the current package.
@@ -2651,14 +2805,14 @@ export default {
       if (!authed && !(await promoPagePublished(env, 'referral'))) return promoDraft404();
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/referral.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     if (path === '/giveaway' || path === '/giveaway/') {
       if (!authed && !(await promoPagePublished(env, 'giveaway'))) return promoDraft404();
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/giveaway.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     // Local SEO city landing pages: /web-design-<city>
@@ -2668,7 +2822,7 @@ export default {
       if (CITY_PAGES.includes(slug)) {
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/' + slug + '.html';
-        return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+        return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
       }
     }
 
@@ -2682,7 +2836,7 @@ export default {
     if (path === '/privacy-policy' || path === '/privacy-policy/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/privacy-policy.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     // ── AUTH ──────────────────────────────────────────────────
@@ -2912,11 +3066,14 @@ export default {
     if (path.startsWith('/api/booking/') && request.method === 'PATCH') {
       if (!can(authed, 'bookings')) return json({ error: 'Unauthorised' }, 401);
       const id = path.replace('/api/booking/', '');
+      if (!/^booking_\d+_[a-z0-9]+$/.test(id)) return json({ error: 'Invalid id' }, 400);
       const raw = await env.PROGRAMARI.get(id);
       if (!raw) return json({ error: 'Not found' }, 404);
-      const { status } = await request.json();
+      let patchBody; try { patchBody = await request.json(); } catch { return json({ error: 'Invalid body' }, 400); }
+      const ALLOWED_BOOKING_STATUS = ['nou', 'confirmat', 'anulat', 'finalizat', 'contactat'];
+      if (!ALLOWED_BOOKING_STATUS.includes(patchBody.status)) return json({ error: 'Invalid status' }, 400);
       const booking = JSON.parse(raw);
-      booking.status = status;
+      booking.status = patchBody.status;
       await env.PROGRAMARI.put(id, JSON.stringify(booking));
       return json({ success: true });
     }
@@ -2957,9 +3114,10 @@ export default {
     if (path.startsWith('/api/messages/') && request.method === 'PATCH') {
       if (!can(authed, 'messages')) return json({ error: 'Unauthorised' }, 401);
       const id = path.replace('/api/messages/', '');
+      if (!/^msg_\d+_[a-z0-9]+$/.test(id)) return json({ error: 'Invalid id' }, 400);
       const raw = await env.PROGRAMARI.get(id);
       if (!raw) return json({ error: 'Not found' }, 404);
-      const body = await request.json();
+      let body; try { body = await request.json(); } catch { return json({ error: 'Invalid body' }, 400); }
       const m = JSON.parse(raw);
       if (typeof body.read === 'boolean') m.read = body.read;
       await env.PROGRAMARI.put(id, JSON.stringify(m));
@@ -2969,6 +3127,7 @@ export default {
     if (path.startsWith('/api/messages/') && request.method === 'DELETE') {
       if (!can(authed, 'messages')) return json({ error: 'Unauthorised' }, 401);
       const id = path.replace('/api/messages/', '');
+      if (!/^msg_\d+_[a-z0-9]+$/.test(id)) return json({ error: 'Invalid id' }, 400);
       await env.PROGRAMARI.delete(id);
       const raw = await env.PROGRAMARI.get('__messages__');
       const idx = raw ? JSON.parse(raw) : [];
@@ -5297,7 +5456,7 @@ Title requirements:
       if (!can(authed, 'media') && !can(authed, 'social') && !can(authed, 'promotions')) return json({ error: 'Unauthorised' }, 401);
       try {
         const ct = request.headers.get('Content-Type') || '';
-        const isImg = ct.startsWith('image/');
+        const isImg = ['image/png','image/jpeg','image/webp','image/gif'].includes(ct);
         const isVid = ct === 'video/mp4' || ct === 'video/webm';
         if (!isImg && !isVid) return json({ error: 'Only images or MP4/WebM video are accepted' }, 400);
         const buf = await request.arrayBuffer();
@@ -5319,7 +5478,7 @@ Title requirements:
         if (!obj.value) return new Response('Not found', { status: 404 });
         const ct = (obj.metadata && obj.metadata.ct) || 'image/jpeg';
         return new Response(obj.value, {
-          headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=31536000', ...getCors(request) }
+          headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=31536000', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "sandbox", ...getCors(request) }
         });
       } catch { return new Response('Error', { status: 500 }); }
     }
@@ -5353,7 +5512,7 @@ Title requirements:
       if (!can(authed, 'social')) return json({ error: 'Unauthorised' }, 401);
       try {
         const ct = request.headers.get('Content-Type') || '';
-        const isImg = ct.startsWith('image/');
+        const isImg = ['image/png','image/jpeg','image/webp','image/gif'].includes(ct);
         const isVid = ct === 'video/mp4' || ct === 'video/webm';
         if (!isImg && !isVid) return json({ error: 'Only images or MP4/WebM video are accepted' }, 400);
         const buf = await request.arrayBuffer();
@@ -5374,7 +5533,7 @@ Title requirements:
         if (!obj.value) return new Response('Not found', { status: 404 });
         const ct = (obj.metadata && obj.metadata.ct) || 'image/jpeg';
         return new Response(obj.value, {
-          headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=31536000', ...getCors(request) }
+          headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=31536000', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "sandbox", ...getCors(request) }
         });
       } catch { return new Response('Error', { status: 500 }); }
     }
@@ -6155,7 +6314,7 @@ Title requirements:
           env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString())),
           env.PROGRAMARI.get('__site_settings__')
         ]);
-        if (!settingsRaw) return htmlResp;
+        if (!settingsRaw) return unifyShell(htmlResp, path);
         const settings = JSON.parse(settingsRaw);
         let html = await htmlResp.text();
         function injectText(h, id, tag, value) {
@@ -6175,8 +6334,8 @@ Title requirements:
         html = injectText(html, 'portofoliu-sub-el',  'p',  settings.portSub);
         html = injectText(html, 'testi-heading',      'h2', settings.testiTitle);
         html = injectText(html, 'contact-heading',    'h2', settings.contactTitle);
-        return new Response(html, { headers: { ...SEC_HEADERS, 'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'no-cache, no-store, must-revalidate' } });
-      } catch { return env.ASSETS.fetch(request); }
+        return unifyShell(new Response(html, { headers: { ...SEC_HEADERS, 'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'no-cache, no-store, must-revalidate' } }), path);
+      } catch { return unifyShell(await env.ASSETS.fetch(request), path); }
     }
 
     // Fallthrough — servește fișierele statice cu security headers
@@ -6185,7 +6344,7 @@ Title requirements:
     if (ct.includes('text/html')) {
       const newHeaders = new Headers(assetResp.headers);
       Object.entries(SEC_HEADERS).forEach(([k, v]) => newHeaders.set(k, v));
-      return new Response(assetResp.body, { status: assetResp.status, headers: newHeaders });
+      return unifyShell(new Response(assetResp.body, { status: assetResp.status, headers: newHeaders }), path);
     }
     return assetResp;
   },

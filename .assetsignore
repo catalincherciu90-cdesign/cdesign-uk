@@ -1,3 +1,8 @@
 _worker.js
 wrangler.toml
 .claude
+.git
+.github
+android
+scripts
+*.md

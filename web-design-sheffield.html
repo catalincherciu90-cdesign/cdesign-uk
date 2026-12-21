@@ -9,12 +9,15 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TB9SZT1PVZ"></script>
 <script>gtag('js',new Date());gtag('config','G-TB9SZT1PVZ',{anonymize_ip:true});</script>
 <script src="/analytics.js" defer></script>
-<title>Web Design Sheffield | C Design</title>
+<title>Web Design Sheffield | Websites from £300 | C Design</title>
 <meta name="description" content="Sheffield web design from £300 — fast, mobile-friendly sites for tradespeople, shops and firms across South Yorkshire, live in ~14 days. Free quote from C Design.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/web-design-sheffield">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/web-design-sheffield">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/web-design-sheffield">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/web-design-sheffield">
 <meta property="og:title" content="Web Design Sheffield | C Design">
 <meta property="og:description" content="Professional web design for Sheffield businesses. Fast, mobile-friendly sites from £300, built in ~14 days. Get a free quote from C Design.">
@@ -160,6 +163,14 @@
   .lc-check input{width:auto;margin:0}
   .lc-company{border-top:1px dashed var(--line);padding-top:14px;margin-bottom:2px}
   .mobile-menu .btn-quote{display:block;text-align:center;margin-top:22px;border-bottom:0;color:#fff}
+
+  /* FAQ accordion */
+  .faq-item, .faq-q{padding:0 !important}
+  .faq-item summary, .faq-q summary{list-style:none;cursor:pointer;padding:19px 24px;font-family:'Poppins',sans-serif;font-weight:600;color:var(--ink);font-size:1.04rem;line-height:1.35;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .faq-item summary::-webkit-details-marker, .faq-q summary::-webkit-details-marker{display:none}
+  .faq-item summary::after, .faq-q summary::after{content:'+';flex:none;font-weight:400;color:var(--teal-dk);font-size:1.5rem;line-height:1;transition:transform .2s}
+  .faq-item[open] summary::after, .faq-q[open] summary::after{content:'\2013'}
+  .faq-item p, .faq-q p{margin:0;padding:0 24px 19px}
 </style>
 <script type="application/ld+json">
 {
@@ -170,7 +181,7 @@
   "url": "https://c-designs.uk",
   "telephone": "+44 7312 799449",
   "priceRange": "££",
-  "areaServed": "Sheffield",
+  "areaServed": {"@type": "City", "name": "Sheffield", "containedInPlace": {"@type": "AdministrativeArea", "name": "South Yorkshire"}},
   "description": "Web design and development studio serving Sheffield and South Yorkshire — fast, mobile-friendly websites, e-commerce and web apps.",
   "sameAs": ["https://share.google/K7457gQlgywRBYCby"]
 }
@@ -186,7 +197,7 @@
     "url": "https://c-designs.uk",
     "telephone": "+44 7312 799449"
   },
-  "areaServed": "Sheffield"
+  "areaServed": {"@type": "City", "name": "Sheffield", "containedInPlace": {"@type": "AdministrativeArea", "name": "South Yorkshire"}}
 }
 </script>
 <script type="application/ld+json">
@@ -194,6 +205,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {"@type":"Question","name":"Which parts of Sheffield do you cover?","acceptedAnswer":{"@type":"Answer","text":"Everywhere from the city centre and Kelham Island to Ecclesall Road, Hillsborough, Crookes and Nether Edge, plus nearby Rotherham, Barnsley, Chesterfield and Doncaster. The whole process works by phone, email and video call, so your location in Sheffield is never an issue."}},
     {
       "@type": "Question",
       "name": "How much does web design in Sheffield cost?",
@@ -314,6 +326,41 @@
     </div>
   </section>
 
+  <style>
+    .cdw-wrap{padding:80px 24px;background:#fff;border-top:1px solid #eef3f3}
+    .cdw-in{max-width:1180px;margin:0 auto}
+    .cdw-head{text-align:center;margin-bottom:40px}
+    .cdw-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#008587;margin-bottom:12px}
+    .cdw-head h2{font-family:'Poppins',sans-serif;font-weight:300;color:#2E3436;font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.02em}
+    .cdw-head h2 b{font-weight:700}
+    .cdw-head p{color:#5b6472;max-width:600px;margin:10px auto 0;line-height:1.6;font-size:.98rem}
+    .cdw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+    .cdw-card{display:block;background:#fff;border:1px solid #e6ecec;border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 30px -22px rgba(30,50,90,.3)}
+    .cdw-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px -24px rgba(30,50,90,.32)}
+    .cdw-card img{width:100%;height:auto;display:block;border-bottom:1px solid #eef3f3}
+    .cdw-meta{padding:14px 16px}
+    .cdw-meta .s{font-family:'Poppins',sans-serif;font-weight:600;color:#2E3436;font-size:.98rem}
+    .cdw-meta .b{font-size:.82rem;color:#8b94a3;margin-top:2px}
+  </style>
+  <section class="cdw-wrap">
+    <div class="cdw-in">
+      <div class="cdw-head">
+        <span class="cdw-eyebrow">Recent work</span>
+        <h2>Websites we've <b>built</b></h2>
+        <p>Example sites we've designed for UK small businesses. Tap any to open the live demo.</p>
+      </div>
+      <div class="cdw-grid">
+        <a class="cdw-card" href="/demos/bella-cucina.html" target="_blank" rel="noopener"><img src="/work/bella-cucina.jpg" alt="Restaurant website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Restaurant</div><div class="b">Bella Cucina · View live demo →</div></div></a>
+        <a class="cdw-card" href="/demos/my-barbershop.html" target="_blank" rel="noopener"><img src="/work/my-barbershop.jpg" alt="Barbershop website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Barber &amp; Grooming</div><div class="b">View live demo →</div></div></a>
+        <a class="cdw-card" href="/demos/brightsmile-dental.html" target="_blank" rel="noopener"><img src="/work/brightsmile-dental.jpg" alt="Dental practice website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Dental Practice</div><div class="b">BrightSmile · View live demo →</div></div></a>
+        <a class="cdw-card" href="/demos/my-gym.html" target="_blank" rel="noopener"><img src="/work/my-gym.jpg" alt="Gym and fitness website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Gym &amp; Fitness</div><div class="b">View live demo →</div></div></a>
+        <a class="cdw-card" href="/demos/my-construction.html" target="_blank" rel="noopener"><img src="/work/my-construction.jpg" alt="Construction company website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Construction</div><div class="b">View live demo →</div></div></a>
+        <a class="cdw-card" href="/demos/my-estate-agency.html" target="_blank" rel="noopener"><img src="/work/my-estate-agency.jpg" alt="Estate agency website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Estate Agency</div><div class="b">View live demo →</div></div></a>
+      </div>
+      <div style="text-align:center;margin-top:34px"><a href="/demos" style="display:inline-flex;align-items:center;gap:8px;background:#00AAAC;color:#fff;font-family:'Poppins',sans-serif;font-weight:600;padding:13px 30px;border-radius:999px;text-decoration:none">See all demos →</a></div>
+    </div>
+  </section>
+
   <!-- What we do -->
   <section class="cat">
     <div class="cat-inner">
@@ -344,65 +391,45 @@
     </div>
   </section>
 
+  <!-- Local areas & sectors (Sheffield) -->
+  <section class="cat">
+    <div class="cat-inner">
+      <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg></div><h2>Areas we cover in Sheffield</h2></div>
+      <p class="cat-intro">Sheffield blends a proud manufacturing heritage with a fast-growing creative and independent scene — from the makers around Kelham Island to the cafés and shops along Ecclesall Road. We build websites for businesses across the city and South Yorkshire.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 34px;">
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">City Centre</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Kelham Island</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Ecclesall Road</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Hillsborough</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Crookes</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Broomhill</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Nether Edge</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Meadowhall</span>
+      </div>
+      <div class="svc-cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+        <div class="svc-card"><div class="chk">✓</div><h3>Manufacturing & engineering</h3><p>Clear, professional websites for the engineering and metalwork firms Sheffield is known for, built to win B2B enquiries.</p></div>
+        <div class="svc-card"><div class="chk">✓</div><h3>Creative & independent</h3><p>Studios, makers and independents around Kelham Island and Ecclesall Road that need a site with real personality.</p></div>
+        <div class="svc-card"><div class="chk">✓</div><h3>Hospitality & trades</h3><p>Cafés, bars and local trades that live on being found quickly by nearby customers on Google.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="cat">
     <div class="cat-inner">
       <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3M12 17h.01"/></svg></div><h2>Sheffield web design — FAQs</h2></div>
       <div class="faq-wrap">
-        <div class="faq-item"><h3>How much does web design in Sheffield cost?</h3><p>Our Sheffield websites start from £300 for a smart brochure site, with most small-business projects landing in the £300–£1,500+VAT range depending on pages and features. E-commerce and custom web apps are quoted individually. You always get a fixed price up front — no surprises.</p></div>
-        <div class="faq-item"><h3>How long does it take to build a website for my Sheffield business?</h3><p>Most standard brochure sites go live in around 14 days once we have your content and branding. Larger e-commerce and bespoke builds take longer, and we'll give you a clear timeline before we start.</p></div>
-        <div class="faq-item"><h3>Do you only work with businesses in Sheffield city centre?</h3><p>Not at all. We work with businesses right across Sheffield and the wider South Yorkshire area, including Rotherham, Barnsley and Doncaster. Most of our work is done remotely, and we're happy to arrange a call or meeting when it helps.</p></div>
-        <div class="faq-item"><h3>Will my new website help me get found by local Sheffield customers?</h3><p>Yes. Every site we build includes local SEO foundations — clean structure, fast loading, mobile-friendly pages and Google Business Profile optimisation — so Sheffield customers can find you when they search for your services nearby.</p></div>
-        <div class="faq-item"><h3>Can you redesign or take over my existing Sheffield website?</h3><p>Absolutely. We regularly redesign dated sites and take over builds started elsewhere. We'll review what you have, keep what works, and modernise the rest with a fast, easy-to-manage WordPress site — plus ongoing maintenance if you'd like it.</p></div>
+        <details class="faq-item"><summary>Which parts of Sheffield do you cover?</summary><p>Everywhere from the city centre and Kelham Island to Ecclesall Road, Hillsborough, Crookes and Nether Edge, plus nearby Rotherham, Barnsley, Chesterfield and Doncaster. The whole process works by phone, email and video call, so your location in Sheffield is never an issue.</p></details>
+        <details class="faq-item"><summary>How much does web design in Sheffield cost?</summary><p>Our Sheffield websites start from £300 for a smart brochure site, with most small-business projects landing in the £300–£1,500+VAT range depending on pages and features. E-commerce and custom web apps are quoted individually. You always get a fixed price up front — no surprises.</p></details>
+        <details class="faq-item"><summary>How long does it take to build a website for my Sheffield business?</summary><p>Most standard brochure sites go live in around 14 days once we have your content and branding. Larger e-commerce and bespoke builds take longer, and we'll give you a clear timeline before we start.</p></details>
+        <details class="faq-item"><summary>Do you only work with businesses in Sheffield city centre?</summary><p>Not at all. We work with businesses right across Sheffield and the wider South Yorkshire area, including Rotherham, Barnsley and Doncaster. Most of our work is done remotely, and we're happy to arrange a call or meeting when it helps.</p></details>
+        <details class="faq-item"><summary>Will my new website help me get found by local Sheffield customers?</summary><p>Yes. Every site we build includes local SEO foundations — clean structure, fast loading, mobile-friendly pages and Google Business Profile optimisation — so Sheffield customers can find you when they search for your services nearby.</p></details>
+        <details class="faq-item"><summary>Can you redesign or take over my existing Sheffield website?</summary><p>Absolutely. We regularly redesign dated sites and take over builds started elsewhere. We'll review what you have, keep what works, and modernise the rest with a fast, easy-to-manage WordPress site — plus ongoing maintenance if you'd like it.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <!-- PLATFORMS WE WORK WITH -->
-  <section class="platforms" id="platforms">
-    <p class="plat-title">Platforms &amp; technologies we work with</p>
-    <div class="plat-marquee">
-      <div class="plat-track">
-        <div class="plat-set">
-          <div class="plat"><img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress" width="40" height="40" loading="lazy" decoding="async"><span>WordPress</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/woocommerce/96588A" alt="WooCommerce" width="40" height="40" loading="lazy" decoding="async"><span>WooCommerce</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5" width="40" height="40" loading="lazy" decoding="async"><span>HTML5</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/prestashop/DF0067" alt="PrestaShop" width="40" height="40" loading="lazy" decoding="async"><span>PrestaShop</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/shopify/7AB55C" alt="Shopify" width="40" height="40" loading="lazy" decoding="async"><span>Shopify</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/meta/0467DF" alt="Meta Business" width="40" height="40" loading="lazy" decoding="async"><span>Meta Business</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/webflow/146EF5" alt="Webflow" width="40" height="40" loading="lazy" decoding="async"><span>Webflow</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/wix/0C6EFC" alt="Wix" width="40" height="40" loading="lazy" decoding="async"><span>Wix</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/squarespace/000000" alt="Squarespace" width="40" height="40" loading="lazy" decoding="async"><span>Squarespace</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/stripe/635BFF" alt="Stripe" width="40" height="40" loading="lazy" decoding="async"><span>Stripe</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare" width="40" height="40" loading="lazy" decoding="async"><span>Cloudflare</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="Google Analytics" width="40" height="40" loading="lazy" decoding="async"><span>Google Analytics</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/mailchimp/FFE01B" alt="Mailchimp" width="40" height="40" loading="lazy" decoding="async"><span>Mailchimp</span></div>
-        </div>
-        <div class="plat-set" aria-hidden="true">
-          <div class="plat"><img src="https://cdn.simpleicons.org/wordpress/21759B" alt="" width="40" height="40" loading="lazy" decoding="async"><span>WordPress</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/woocommerce/96588A" alt="" width="40" height="40" loading="lazy" decoding="async"><span>WooCommerce</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="" width="40" height="40" loading="lazy" decoding="async"><span>HTML5</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/prestashop/DF0067" alt="" width="40" height="40" loading="lazy" decoding="async"><span>PrestaShop</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/shopify/7AB55C" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Shopify</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/meta/0467DF" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Meta Business</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/webflow/146EF5" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Webflow</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/wix/0C6EFC" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Wix</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/squarespace/000000" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Squarespace</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/stripe/635BFF" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Stripe</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Cloudflare</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Google Analytics</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/mailchimp/FFE01B" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Mailchimp</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="cta-band">
-    <h2>Ready to grow your Sheffield business online?</h2>
-    <p>Tell us what you need and we'll send a fixed quote — no pressure, no jargon. Call +44 7312 799449 or drop us a message.</p>
-    <a href="#contact" class="btn-primary">Get a free quote <span>→</span></a>
-  </section>
 
   <!-- LOCAL CONTACT -->
   <section class="local-contact" id="contact">
@@ -432,6 +459,9 @@
     </div>
   </section>
 
+
+  
+
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="f-brand">
@@ -458,6 +488,10 @@
         <a href="/#about">About Us</a>
         <a href="/pricing">Plans &amp; Pricing</a>
         <a href="/blog">Blog</a>
+        <a href="/get-online">Get Online</a>
+        <a href="/get-seen">Get Seen</a>
+        <a href="/work-smarter">Work Smarter</a>
+        <a href="/keep-it-running">Keep It Running</a>
       </div>
             <div class="f-col">
         <h4>Areas we cover</h4>
@@ -522,7 +556,7 @@
           body: JSON.stringify({ name:name, phone:phone, service: f.getAttribute('data-service') || 'Web Design (page)', message: body }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.lc-success').style.display='block';
               f.querySelector('.lc-note').style.display='none';
               btn.style.display='none';

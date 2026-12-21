@@ -13,8 +13,11 @@
 <meta name="description" content="Get your business online for £200: a professional presentation website, SEO setup, Google Business Profile and Instagram &amp; Facebook accounts — all done for you, live in days.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/promo">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/promo">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/promo">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/promo">
 <meta property="og:title" content="Launch Offer | Website + SEO + Google + Social — C Design">
 <meta property="og:description" content="Your business online — everything done for you. Presentation website, SEO, Google Business Profile and social accounts, all-in from £200.">
@@ -415,6 +418,10 @@
         <a href="/#about">About Us</a>
         <a href="/pricing">Plans &amp; Pricing</a>
         <a href="/blog">Blog</a>
+        <a href="/get-online">Get Online</a>
+        <a href="/get-seen">Get Seen</a>
+        <a href="/work-smarter">Work Smarter</a>
+        <a href="/keep-it-running">Keep It Running</a>
       </div>
       <div class="f-col">
         <h4>Areas we cover</h4>
@@ -482,7 +489,7 @@
           body: JSON.stringify({ name:name, phone:phone, service: f.getAttribute('data-service') || 'PROMO PACKAGE £200', message: body }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.pf-success').style.display='block';
               f.querySelector('.pf-note').style.display='none';
               btn.style.display='none';

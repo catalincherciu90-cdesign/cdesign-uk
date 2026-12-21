@@ -9,12 +9,15 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TB9SZT1PVZ"></script>
 <script>gtag('js',new Date());gtag('config','G-TB9SZT1PVZ',{anonymize_ip:true});</script>
 <script src="/analytics.js" defer></script>
-<title>Web Design Blackburn | C Design Web Studio</title>
+<title>Web Design Blackburn | Websites from £300 | C Design</title>
 <meta name="description" content="Web design in Blackburn from £300 — affordable, mobile-friendly websites for trades, shops and firms across Blackburn, Darwen & the Ribble Valley. Free quote.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/web-design-blackburn">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/web-design-blackburn">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/web-design-blackburn">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/web-design-blackburn">
 <meta property="og:title" content="Web Design Blackburn | C Design Web Studio">
 <meta property="og:description" content="Fast, mobile-friendly websites for Blackburn businesses from £300, live in ~14 days. Free quote — call +44 7312 799449.">
@@ -154,6 +157,14 @@
   .lc-check input{width:auto;margin:0}
   .lc-company{border-top:1px dashed var(--line);padding-top:14px;margin-bottom:2px}
   .mobile-menu .btn-quote{display:block;text-align:center;margin-top:22px;border-bottom:0;color:#fff}
+
+  /* FAQ accordion */
+  .faq-item, .faq-q{padding:0 !important}
+  .faq-item summary, .faq-q summary{list-style:none;cursor:pointer;padding:19px 24px;font-family:'Poppins',sans-serif;font-weight:600;color:var(--ink);font-size:1.04rem;line-height:1.35;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .faq-item summary::-webkit-details-marker, .faq-q summary::-webkit-details-marker{display:none}
+  .faq-item summary::after, .faq-q summary::after{content:'+';flex:none;font-weight:400;color:var(--teal-dk);font-size:1.5rem;line-height:1;transition:transform .2s}
+  .faq-item[open] summary::after, .faq-q[open] summary::after{content:'\2013'}
+  .faq-item p, .faq-q p{margin:0;padding:0 24px 19px}
 </style>
 <script type="application/ld+json">
 {
@@ -195,6 +206,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {"@type":"Question","name":"Which parts of Blackburn do you cover?","acceptedAnswer":{"@type":"Answer","text":"From the town centre and Mill Hill to Ewood, Wilpshire and Roe Lee, plus nearby Darwen, Accrington, Burnley and Preston. Everything is handled by phone, email and video call, so wherever you are around Blackburn, it is easy to work together."}},
     {
       "@type": "Question",
       "name": "How much does a website cost for a Blackburn business?",
@@ -307,6 +319,41 @@
     <a href="#contact" class="btn-primary">Get a free quote <span>→</span></a>
   </section>
 
+  <style>
+    .cdw-wrap{padding:80px 24px;background:#fff;border-top:1px solid #eef3f3}
+    .cdw-in{max-width:1180px;margin:0 auto}
+    .cdw-head{text-align:center;margin-bottom:40px}
+    .cdw-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#008587;margin-bottom:12px}
+    .cdw-head h2{font-family:'Poppins',sans-serif;font-weight:300;color:#2E3436;font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.02em}
+    .cdw-head h2 b{font-weight:700}
+    .cdw-head p{color:#5b6472;max-width:600px;margin:10px auto 0;line-height:1.6;font-size:.98rem}
+    .cdw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+    .cdw-card{display:block;background:#fff;border:1px solid #e6ecec;border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 30px -22px rgba(30,50,90,.3)}
+    .cdw-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px -24px rgba(30,50,90,.32)}
+    .cdw-card img{width:100%;height:auto;display:block;border-bottom:1px solid #eef3f3}
+    .cdw-meta{padding:14px 16px}
+    .cdw-meta .s{font-family:'Poppins',sans-serif;font-weight:600;color:#2E3436;font-size:.98rem}
+    .cdw-meta .b{font-size:.82rem;color:#8b94a3;margin-top:2px}
+  </style>
+  <section class="cdw-wrap">
+    <div class="cdw-in">
+      <div class="cdw-head">
+        <span class="cdw-eyebrow">Recent work</span>
+        <h2>Websites we've <b>built</b></h2>
+        <p>Example sites we've designed for UK small businesses. Tap any to open the live demo.</p>
+      </div>
+      <div class="cdw-grid">
+        <a class="cdw-card" href="/demos/bella-cucina.html" target="_blank" rel="noopener"><img src="/work/bella-cucina.jpg" alt="Restaurant website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Restaurant</div><div class="b">Bella Cucina · View live demo →</div></div></a>
+        <a class="cdw-card" href="/demos/my-barbershop.html" target="_blank" rel="noopener"><img src="/work/my-barbershop.jpg" alt="Barbershop website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Barber &amp; Grooming</div><div class="b">View live demo →</div></div></a>
+        <a class="cdw-card" href="/demos/brightsmile-dental.html" target="_blank" rel="noopener"><img src="/work/brightsmile-dental.jpg" alt="Dental practice website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Dental Practice</div><div class="b">BrightSmile · View live demo →</div></div></a>
+        <a class="cdw-card" href="/demos/my-gym.html" target="_blank" rel="noopener"><img src="/work/my-gym.jpg" alt="Gym and fitness website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Gym &amp; Fitness</div><div class="b">View live demo →</div></div></a>
+        <a class="cdw-card" href="/demos/my-construction.html" target="_blank" rel="noopener"><img src="/work/my-construction.jpg" alt="Construction company website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Construction</div><div class="b">View live demo →</div></div></a>
+        <a class="cdw-card" href="/demos/my-estate-agency.html" target="_blank" rel="noopener"><img src="/work/my-estate-agency.jpg" alt="Estate agency website example by C Design" width="1000" height="633" loading="lazy"><div class="cdw-meta"><div class="s">Estate Agency</div><div class="b">View live demo →</div></div></a>
+      </div>
+      <div style="text-align:center;margin-top:34px"><a href="/demos" style="display:inline-flex;align-items:center;gap:8px;background:#00AAAC;color:#fff;font-family:'Poppins',sans-serif;font-weight:600;padding:13px 30px;border-radius:999px;text-decoration:none">See all demos →</a></div>
+    </div>
+  </section>
+
   <!-- What we do for Blackburn -->
   <section class="cat">
     <div class="cat-inner">
@@ -349,80 +396,43 @@
     </div>
   </section>
 
+  <!-- Local areas & sectors (Blackburn) -->
+  <section class="cat">
+    <div class="cat-inner">
+      <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg></div><h2>Areas we cover in Blackburn</h2></div>
+      <p class="cat-intro">Blackburn is a hard-working Lancashire town with a strong base of manufacturers, trades and independent retailers. We build websites for businesses across Blackburn and the surrounding Lancashire area.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 34px;">
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Town Centre</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Mill Hill</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Ewood</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Wilpshire</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Roe Lee</span>
+        <span style="background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--body);">Darwen</span>
+      </div>
+      <div class="svc-cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+        <div class="svc-card"><div class="chk">✓</div><h3>Manufacturing & trades</h3><p>Straightforward, credible websites for the manufacturers, joiners and installers that keep Blackburn working.</p></div>
+        <div class="svc-card"><div class="chk">✓</div><h3>Retail & takeaways</h3><p>Shops, takeaways and local services that need to be found fast by nearby customers on their phones.</p></div>
+        <div class="svc-card"><div class="chk">✓</div><h3>Professional services</h3><p>Accountants, garages and practices that want a site that wins trust and brings in bookings.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="cat">
     <div class="cat-inner">
       <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.5 1.5c0 1.7-2 2-2 3M12 17h.01"/></svg></div><h2>Blackburn web design — your questions answered</h2></div>
       <div class="faq-list">
-        <div class="faq-item">
-          <h3>How much does a website cost for a Blackburn business?</h3>
-          <p>Our websites start from £300 for a smart brochure site, with most Blackburn small-business projects landing in the £300–£1,500+VAT range depending on the number of pages and features. Larger e-commerce or custom builds are quoted individually. We give you a clear, fixed price up front — no hourly surprises.</p>
-        </div>
-        <div class="faq-item">
-          <h3>How long does it take to build a website?</h3>
-          <p>A typical Blackburn small-business website goes live in around 14 days once we have your content and branding. Simple one-page sites can be quicker, while larger e-commerce or custom projects take a little longer. We agree the timeline with you before we start.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Do you meet clients in person around Blackburn and Lancashire?</h3>
-          <p>Yes. We work with businesses right across Blackburn and nearby towns such as Darwen, Accrington and Burnley, and can meet in person locally when it helps. Many Lancashire clients prefer video calls and email, so we happily work whichever way suits you best.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Will my new website help me get found on Google in Blackburn?</h3>
-          <p>Absolutely. Every site we build includes solid on-page and local SEO foundations, so you can rank for searches like "web design Blackburn" and other terms your customers use. We also set up Google Business Profile essentials to help you appear in local map results across Lancashire.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can you redesign or take over my existing website?</h3>
-          <p>Yes. We regularly redesign tired websites and take over sites built by other agencies for Blackburn and Darwen businesses. We will review what you have, keep what works, migrate your content and hosting safely, and give you a faster, mobile-friendly site you can actually manage.</p>
-        </div>
+        <details class="faq-item"><summary>Which parts of Blackburn do you cover?</summary><p>From the town centre and Mill Hill to Ewood, Wilpshire and Roe Lee, plus nearby Darwen, Accrington, Burnley and Preston. Everything is handled by phone, email and video call, so wherever you are around Blackburn, it is easy to work together.</p></details>
+        <details class="faq-item"><summary>How much does a website cost for a Blackburn business?</summary><p>Our websites start from £300 for a smart brochure site, with most Blackburn small-business projects landing in the £300–£1,500+VAT range depending on the number of pages and features. Larger e-commerce or custom builds are quoted individually. We give you a clear, fixed price up front — no hourly surprises.</p></details>
+        <details class="faq-item"><summary>How long does it take to build a website?</summary><p>A typical Blackburn small-business website goes live in around 14 days once we have your content and branding. Simple one-page sites can be quicker, while larger e-commerce or custom projects take a little longer. We agree the timeline with you before we start.</p></details>
+        <details class="faq-item"><summary>Do you meet clients in person around Blackburn and Lancashire?</summary><p>Yes. We work with businesses right across Blackburn and nearby towns such as Darwen, Accrington and Burnley, and can meet in person locally when it helps. Many Lancashire clients prefer video calls and email, so we happily work whichever way suits you best.</p></details>
+        <details class="faq-item"><summary>Will my new website help me get found on Google in Blackburn?</summary><p>Absolutely. Every site we build includes solid on-page and local SEO foundations, so you can rank for searches like "web design Blackburn" and other terms your customers use. We also set up Google Business Profile essentials to help you appear in local map results across Lancashire.</p></details>
+        <details class="faq-item"><summary>Can you redesign or take over my existing website?</summary><p>Yes. We regularly redesign tired websites and take over sites built by other agencies for Blackburn and Darwen businesses. We will review what you have, keep what works, migrate your content and hosting safely, and give you a faster, mobile-friendly site you can actually manage.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <!-- PLATFORMS WE WORK WITH -->
-  <section class="platforms" id="platforms">
-    <p class="plat-title">Platforms &amp; technologies we work with</p>
-    <div class="plat-marquee">
-      <div class="plat-track">
-        <div class="plat-set">
-          <div class="plat"><img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress" width="40" height="40" loading="lazy" decoding="async"><span>WordPress</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/woocommerce/96588A" alt="WooCommerce" width="40" height="40" loading="lazy" decoding="async"><span>WooCommerce</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5" width="40" height="40" loading="lazy" decoding="async"><span>HTML5</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/prestashop/DF0067" alt="PrestaShop" width="40" height="40" loading="lazy" decoding="async"><span>PrestaShop</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/shopify/7AB55C" alt="Shopify" width="40" height="40" loading="lazy" decoding="async"><span>Shopify</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/meta/0467DF" alt="Meta Business" width="40" height="40" loading="lazy" decoding="async"><span>Meta Business</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/webflow/146EF5" alt="Webflow" width="40" height="40" loading="lazy" decoding="async"><span>Webflow</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/wix/0C6EFC" alt="Wix" width="40" height="40" loading="lazy" decoding="async"><span>Wix</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/squarespace/000000" alt="Squarespace" width="40" height="40" loading="lazy" decoding="async"><span>Squarespace</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/stripe/635BFF" alt="Stripe" width="40" height="40" loading="lazy" decoding="async"><span>Stripe</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare" width="40" height="40" loading="lazy" decoding="async"><span>Cloudflare</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="Google Analytics" width="40" height="40" loading="lazy" decoding="async"><span>Google Analytics</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/mailchimp/FFE01B" alt="Mailchimp" width="40" height="40" loading="lazy" decoding="async"><span>Mailchimp</span></div>
-        </div>
-        <div class="plat-set" aria-hidden="true">
-          <div class="plat"><img src="https://cdn.simpleicons.org/wordpress/21759B" alt="" width="40" height="40" loading="lazy" decoding="async"><span>WordPress</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/woocommerce/96588A" alt="" width="40" height="40" loading="lazy" decoding="async"><span>WooCommerce</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="" width="40" height="40" loading="lazy" decoding="async"><span>HTML5</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/prestashop/DF0067" alt="" width="40" height="40" loading="lazy" decoding="async"><span>PrestaShop</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/shopify/7AB55C" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Shopify</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/meta/0467DF" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Meta Business</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/webflow/146EF5" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Webflow</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/wix/0C6EFC" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Wix</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/squarespace/000000" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Squarespace</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/stripe/635BFF" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Stripe</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Cloudflare</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/googleanalytics/E37400" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Google Analytics</span></div>
-          <div class="plat"><img src="https://cdn.simpleicons.org/mailchimp/FFE01B" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Mailchimp</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="cta-band">
-    <h2>Ready to grow your Blackburn business online?</h2>
-    <p>Tell us what you need and we'll send a clear, fixed quote — no pressure. Or view our transparent <a href="/pricing" style="color:#fff;text-decoration:underline">pricing</a>.</p>
-    <a href="#contact" class="btn-primary">Get a free quote <span>→</span></a>
-  </section>
 
   <!-- LOCAL CONTACT -->
   <section class="local-contact" id="contact">
@@ -452,6 +462,9 @@
     </div>
   </section>
 
+
+  
+
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="f-brand">
@@ -478,6 +491,10 @@
         <a href="/#about">About Us</a>
         <a href="/pricing">Plans &amp; Pricing</a>
         <a href="/blog">Blog</a>
+        <a href="/get-online">Get Online</a>
+        <a href="/get-seen">Get Seen</a>
+        <a href="/work-smarter">Work Smarter</a>
+        <a href="/keep-it-running">Keep It Running</a>
       </div>
             <div class="f-col">
         <h4>Areas we cover</h4>
@@ -542,7 +559,7 @@
           body: JSON.stringify({ name:name, phone:phone, service: f.getAttribute('data-service') || 'Web Design (page)', message: body }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.lc-success').style.display='block';
               f.querySelector('.lc-note').style.display='none';
               btn.style.display='none';

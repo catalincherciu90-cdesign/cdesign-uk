@@ -3903,6 +3903,13 @@
     }
   }
 
+  // Open a specific conversation from a shortcut (e.g. the Wizi "Latest AI chats" list):
+  // switch to the Chat tab, then open that conversation once the list has loaded.
+  function openChatConvo(id) {
+    switchTabByName('chat');
+    setTimeout(function(){ viewChat(id); }, 400);
+  }
+
   // Owner sends a reply into the open conversation.
   async function sendOwnerReply() {
     var ta = document.getElementById('chatReplyInput');
@@ -6533,7 +6540,7 @@
         cl.innerHTML = rc.length ? rc.map(function (c) {
           var when = ''; try { var d = new Date(c.updated); when = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); } catch (e) {}
           var isNew = chatIsNew(c, seen);
-          return '<div style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="switchTabByName(\'chat\')">' +
+          return '<div style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="openChatConvo(\'' + mEsc(c.id) + '\')">' +
             '<div style="display:flex;justify-content:space-between;gap:8px;"><strong style="font-size:.82rem;color:var(--heading);">' + chatRef(c.num) + (isNew ? ' <span style="color:var(--teal);font-size:.66rem;">● NEW</span>' : '') + ' <span style="font-weight:400;color:var(--soft);font-size:.72rem;">· 💬 ' + mEsc(c.count || 0) + '</span></strong><span style="font-size:.68rem;color:var(--muted);">' + mEsc(when) + '</span></div>' +
             '<div style="font-size:.74rem;color:var(--soft);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + mEsc(c.preview || '—') + '</div>' +
           '</div>';
