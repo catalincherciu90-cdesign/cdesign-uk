@@ -77,6 +77,44 @@ function unifyFooter(resp) {
   } catch (e) { return resp; }
 }
 
+// ── Runtime nav unification (single source of truth, auto active state) ──
+// PILOT: expand this set once verified, then cover all pages.
+const NAV_PILOT_PATHS = new Set(['/web-design-wakefield']);
+
+function navActive(path) {
+  if (path === '/' || path === '/index.html') return 'home';
+  if (path === '/services' || path.startsWith('/services/')) return 'services';
+  if (path === '/complete-digitisation') return 'package';
+  if (path === '/pricing') return 'pricing';
+  if (path === '/blog' || path.startsWith('/blog/')) return 'blog';
+  return '';
+}
+
+function canonicalNavMenu(path) {
+  const a = navActive(path);
+  const c = (k) => (a === k ? ' class="active"' : '');
+  return `
+        <a href="/"${c('home')}>Home</a>
+        <a href="/services"${c('services')}>Services</a>
+        <a href="/complete-digitisation"${c('package')}>Package</a>
+        <a href="/pricing"${c('pricing')}>Plans &amp; Pricing</a>
+        <a href="/#about">About Us</a>
+        <a href="/blog"${c('blog')}>Blog</a>
+      `;
+}
+
+// Replace the desktop nav link list with the canonical one (pilot-gated).
+function unifyNav(resp, path) {
+  try {
+    if (!NAV_PILOT_PATHS.has(path)) return resp;
+    const ct = resp.headers.get('Content-Type') || '';
+    if (!ct.includes('text/html')) return resp;
+    return new HTMLRewriter().on('nav.nav-menu', {
+      element(el) { el.setInnerContent(canonicalNavMenu(path), { html: true }); }
+    }).transform(resp);
+  } catch (e) { return resp; }
+}
+
 function sanitizeHtml(html) {
   if (!html) return '';
   // Allow basic formatting tags only
@@ -2746,7 +2784,7 @@ export default {
       if (CITY_PAGES.includes(slug)) {
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/' + slug + '.html';
-        return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
+        return unifyNav(unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request))), path);
       }
     }
 
