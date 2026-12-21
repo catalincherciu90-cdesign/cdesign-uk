@@ -13,8 +13,11 @@
 <meta name="description" content="Know a business that needs a website? Refer them to C Design. When they sign up you get 20% off your next service and your friend gets 10% off theirs.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/referral">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/referral">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/referral">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/referral">
 <meta property="og:title" content="Refer a Friend | Get 20% off — C Design">
 <meta property="og:description" content="Recommend C Design to a business you know. They get 10% off their first project, you get 20% off your next service. Everybody wins.">
@@ -376,7 +379,7 @@
           body: JSON.stringify({ referrerName:name, referrerEmail:email, referrerPhone:phone, friendName:friendName, friendContact:friendContact, friendBusiness:friendBusiness, note:message }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.pf-success').style.display='block';
               f.querySelector('.pf-note').style.display='none';
               btn.style.display='none';

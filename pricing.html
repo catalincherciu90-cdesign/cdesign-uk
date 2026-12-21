@@ -9,12 +9,15 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TB9SZT1PVZ"></script>
 <script>gtag('js',new Date());gtag('config','G-TB9SZT1PVZ',{anonymize_ip:true});</script>
 <script src="/analytics.js" defer></script>
-<title>Request a Quote — C Design | Tell us what you need</title>
+<title>Web Design Pricing UK | Fixed Prices from £300 | C Design</title>
 <meta name="description" content="Get a free, no-obligation quote from C Design. Tick the services you need — website design, e-commerce, apps, SEO, marketing, hosting — and we'll get back to you.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/pricing">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/pricing">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/pricing">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/pricing">
 <meta property="og:title" content="Request a Quote — C Design">
 <meta property="og:description" content="Tick the services you need and get a free quote.">
@@ -145,9 +148,33 @@
   </nav>
 
   <section class="q-hero">
-    <span class="eyebrow">Request a quote</span>
-    <h1>Tell us what you need, <b>get a free quote</b></h1>
-    <p>Tick the services you're interested in and leave your details — we'll send you a tailored, no-obligation quote within one working day.</p>
+    <span class="eyebrow">Plans &amp; pricing</span>
+    <h1>Simple, <b>fixed pricing</b></h1>
+    <p>Honest prices with no hidden fees. Every quote is confirmed in writing before we start — and it won't change unless you ask for more.</p>
+  </section>
+
+  <!-- PRICE CARDS -->
+  <section style="max-width:1100px;margin:0 auto;padding:0 24px 8px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px;">
+      <div style="border:1px solid #e6ecec;border-radius:16px;padding:26px;background:#fff;">
+        <div style="font-family:'Poppins',sans-serif;font-weight:600;color:#2E3436;font-size:1.1rem;">Starter Website</div>
+        <div style="font-size:2rem;font-weight:700;color:#008587;margin:8px 0;font-family:'Poppins',sans-serif;">from £300</div>
+        <p style="color:#5b6472;font-size:.92rem;line-height:1.6;margin:0;">A clean, mobile-friendly site for a sole trader or new business — your own domain and business email included. Live in around 14 days.</p>
+      </div>
+      <div style="border:2px solid #00AAAC;border-radius:16px;padding:26px;background:#fff;position:relative;">
+        <div style="position:absolute;top:-12px;left:26px;background:#00AAAC;color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:3px 12px;border-radius:20px;font-family:'Poppins',sans-serif;">MOST POPULAR</div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:600;color:#2E3436;font-size:1.1rem;">Complete Digitisation</div>
+        <div style="font-size:2rem;font-weight:700;color:#008587;margin:8px 0;font-family:'Poppins',sans-serif;">from £2,900 <span style="font-size:1rem;font-weight:600;color:#5b6472;">+ £199/mo</span></div>
+        <p style="color:#5b6472;font-size:.92rem;line-height:1.6;margin:0 0 10px;">Your whole business online, done for you — website, Google, branding, social and booking — then hosted and supported every month.</p>
+        <a href="/complete-digitisation" style="color:#008587;font-weight:600;font-size:.9rem;">See what's included →</a>
+      </div>
+      <div style="border:1px solid #e6ecec;border-radius:16px;padding:26px;background:#fff;">
+        <div style="font-family:'Poppins',sans-serif;font-weight:600;color:#2E3436;font-size:1.1rem;">Care Plan</div>
+        <div style="font-size:2rem;font-weight:700;color:#008587;margin:8px 0;font-family:'Poppins',sans-serif;">£199<span style="font-size:1rem;font-weight:600;color:#5b6472;">/mo</span></div>
+        <p style="color:#5b6472;font-size:.92rem;line-height:1.6;margin:0;">Hosting, updates, backups, security and a real person to call when you need a change. Keep your site fast, safe and online.</p>
+      </div>
+    </div>
+    <p style="text-align:center;color:#8b94a3;font-size:.86rem;margin-top:16px;">Fixed prices, no hidden fees. The exact cost is confirmed in writing before we start, and varies with pages and features.</p>
   </section>
 
   <section class="quote">
@@ -315,6 +342,7 @@
         .then(function(r){return r.json().catch(function(){return{};});})
         .then(function(res){
           if(res&&res.error){btn.disabled=false;btn.style.opacity='1';alert(res.error);return;}
+          try{gtag('event','generate_lead',{form_location:'pricing_quote'});}catch(e){}
           form.classList.add('sent');
           window.scrollTo({top:form.getBoundingClientRect().top+window.scrollY-120,behavior:'smooth'});
         })

@@ -13,8 +13,11 @@
 <meta name="description" content="Enter our giveaway for the chance to win a free professional website. Every entrant also gets 15% off their first project with C Design. Free to enter, no strings attached.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/giveaway">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/giveaway">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/giveaway">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/giveaway">
 <meta property="og:title" content="Win a Free Website | Giveaway — C Design">
 <meta property="og:description" content="Win a free professional website — and every entrant gets 15% off. Free to enter. Enter in under a minute.">
@@ -511,7 +514,7 @@
           body: JSON.stringify({ name:name, phone:phone, service: f.getAttribute('data-service') || 'GIVEAWAY', message: body }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.pf-success').style.display='block';
               f.querySelector('.pf-note').style.display='none';
               btn.style.display='none';

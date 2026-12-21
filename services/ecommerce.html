@@ -13,8 +13,11 @@
 <meta name="description" content="E-commerce website design UK. WooCommerce, Shopify & PrestaShop online shops with secure Stripe checkout. Honest fixed pricing — get a free quote today.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/services/ecommerce">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/services/ecommerce">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/services/ecommerce">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/services/ecommerce">
 <meta property="og:title" content="E-commerce Website Design UK | Online Shop — C Design">
 <meta property="og:description" content="WooCommerce, Shopify & PrestaShop online shops with secure Stripe checkout. Honest fixed pricing — get a free quote.">
@@ -452,7 +455,7 @@
           body: JSON.stringify({ name:name, phone:phone, service: f.getAttribute('data-service') || 'Web Design (page)', message: body }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.lc-success').style.display='block';
               f.querySelector('.lc-note').style.display='none';
               btn.style.display='none';

@@ -13,8 +13,11 @@
 <meta name="description" content="Get your business online the right way: a professional website, your own domain and business email, Google Business Profile and local SEO — one simple package for UK small businesses.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/get-online">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/get-online">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/get-online">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/get-online">
 <meta property="og:title" content="Get Your Business Online — C Design">
 <meta property="og:description" content="Website, domain, business email, Google Business Profile and local SEO — everything a UK small business needs to get found online.">
@@ -548,7 +551,7 @@
           body: JSON.stringify({ name:name, phone:phone, service: f.getAttribute('data-service') || 'Web Design (page)', message: body }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.lc-success').style.display='block';
               f.querySelector('.lc-note').style.display='none';
               btn.style.display='none';

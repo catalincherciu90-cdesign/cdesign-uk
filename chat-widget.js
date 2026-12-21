@@ -236,6 +236,7 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         live = true;
+        try { if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_location: 'chat' }); } catch (e) {}
         liveSince = (data && typeof data.count === 'number') ? data.count : liveSince;
         if (headSub) headSub.textContent = 'Chatting with the team';
         input.placeholder = 'Type your message…';
