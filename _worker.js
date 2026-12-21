@@ -66,21 +66,22 @@ const CANONICAL_FOOTER_INNER = `
     </div>
   `;
 
-// Replace the footer of selected pages with the canonical one, at the edge.
-function unifyFooter(resp) {
+// Inject the canonical footer + nav into any HTML page that has them.
+// Single source of truth — edit CANONICAL_FOOTER_INNER / canonicalNavMenu
+// once and it changes across the whole site. Fail-safe: on any error the
+// original response is returned unchanged.
+function unifyShell(resp, path) {
   try {
     const ct = resp.headers.get('Content-Type') || '';
     if (!ct.includes('text/html')) return resp;
-    return new HTMLRewriter().on('footer.site-footer', {
-      element(el) { el.setInnerContent(CANONICAL_FOOTER_INNER, { html: true }); }
-    }).transform(resp);
+    return new HTMLRewriter()
+      .on('footer.site-footer', { element(el) { el.setInnerContent(CANONICAL_FOOTER_INNER, { html: true }); } })
+      .on('nav.nav-menu', { element(el) { el.setInnerContent(canonicalNavMenu(path), { html: true }); } })
+      .transform(resp);
   } catch (e) { return resp; }
 }
 
-// ── Runtime nav unification (single source of truth, auto active state) ──
-// PILOT: expand this set once verified, then cover all pages.
-const NAV_PILOT_PATHS = new Set(['/web-design-wakefield']);
-
+// ── Nav menu with automatic active state ──
 function navActive(path) {
   if (path === '/' || path === '/index.html') return 'home';
   if (path === '/services' || path.startsWith('/services/')) return 'services';
@@ -101,18 +102,6 @@ function canonicalNavMenu(path) {
         <a href="/#about">About Us</a>
         <a href="/blog"${c('blog')}>Blog</a>
       `;
-}
-
-// Replace the desktop nav link list with the canonical one (pilot-gated).
-function unifyNav(resp, path) {
-  try {
-    if (!NAV_PILOT_PATHS.has(path)) return resp;
-    const ct = resp.headers.get('Content-Type') || '';
-    if (!ct.includes('text/html')) return resp;
-    return new HTMLRewriter().on('nav.nav-menu', {
-      element(el) { el.setInnerContent(canonicalNavMenu(path), { html: true }); }
-    }).transform(resp);
-  } catch (e) { return resp; }
 }
 
 function sanitizeHtml(html) {
@@ -2640,7 +2629,7 @@ export default {
     if (path === '/blog' || path === '/blog/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/blog.html';
-      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     if (/^\/blog\/[^/]+$/.test(path) && request.method === 'GET') {
@@ -2721,7 +2710,7 @@ export default {
     if (path === '/services' || path === '/services/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/services.html';
-      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     // Dedicated SEO service landing pages: /services/<slug>
@@ -2731,7 +2720,7 @@ export default {
       if (SERVICE_PAGES.includes(slug)) {
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/services/' + slug + '.html';
-        return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
+        return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
       }
     }
 
@@ -2742,20 +2731,20 @@ export default {
       if (BUNDLE_PAGES.includes(slug)) {
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/' + slug + '.html';
-        return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
+        return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
       }
     }
 
     if (path === '/pricing' || path === '/pricing/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/pricing.html';
-      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     if (path === '/demos' || path === '/demos/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/demos.html';
-      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     // £200 Launch Offer retired — send any old links/ads to the current package.
@@ -2767,14 +2756,14 @@ export default {
       if (!authed && !(await promoPagePublished(env, 'referral'))) return promoDraft404();
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/referral.html';
-      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     if (path === '/giveaway' || path === '/giveaway/') {
       if (!authed && !(await promoPagePublished(env, 'giveaway'))) return promoDraft404();
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/giveaway.html';
-      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     // Local SEO city landing pages: /web-design-<city>
@@ -2784,7 +2773,7 @@ export default {
       if (CITY_PAGES.includes(slug)) {
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/' + slug + '.html';
-        return unifyNav(unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request))), path);
+        return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
       }
     }
 
@@ -2798,7 +2787,7 @@ export default {
     if (path === '/privacy-policy' || path === '/privacy-policy/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/privacy-policy.html';
-      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
+      return unifyShell(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
     }
 
     // ── AUTH ──────────────────────────────────────────────────
@@ -6276,7 +6265,7 @@ Title requirements:
           env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString())),
           env.PROGRAMARI.get('__site_settings__')
         ]);
-        if (!settingsRaw) return unifyFooter(htmlResp);
+        if (!settingsRaw) return unifyShell(htmlResp, path);
         const settings = JSON.parse(settingsRaw);
         let html = await htmlResp.text();
         function injectText(h, id, tag, value) {
@@ -6296,8 +6285,8 @@ Title requirements:
         html = injectText(html, 'portofoliu-sub-el',  'p',  settings.portSub);
         html = injectText(html, 'testi-heading',      'h2', settings.testiTitle);
         html = injectText(html, 'contact-heading',    'h2', settings.contactTitle);
-        return unifyFooter(new Response(html, { headers: { ...SEC_HEADERS, 'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'no-cache, no-store, must-revalidate' } }));
-      } catch { return unifyFooter(await env.ASSETS.fetch(request)); }
+        return unifyShell(new Response(html, { headers: { ...SEC_HEADERS, 'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'no-cache, no-store, must-revalidate' } }), path);
+      } catch { return unifyShell(await env.ASSETS.fetch(request), path); }
     }
 
     // Fallthrough — servește fișierele statice cu security headers
@@ -6306,7 +6295,7 @@ Title requirements:
     if (ct.includes('text/html')) {
       const newHeaders = new Headers(assetResp.headers);
       Object.entries(SEC_HEADERS).forEach(([k, v]) => newHeaders.set(k, v));
-      return unifyFooter(new Response(assetResp.body, { status: assetResp.status, headers: newHeaders }));
+      return unifyShell(new Response(assetResp.body, { status: assetResp.status, headers: newHeaders }), path);
     }
     return assetResp;
   },
