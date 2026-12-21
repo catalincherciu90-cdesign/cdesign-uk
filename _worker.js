@@ -2618,7 +2618,14 @@ export default {
             h.set('Cache-Control', 'public, max-age=2592000, immutable');
             return new Response(request.method === 'HEAD' ? null : up.body, { status: 200, headers: h });
           }
-        } catch { /* fall through to static placeholder */ }
+        } catch { /* use inline fallback below */ }
+        // Fallback (upstream unavailable): a neutral branded placeholder so the
+        // gallery card is never a broken image.
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="633" viewBox="0 0 1000 633"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b6b6c"/><stop offset="1" stop-color="#00AAAC"/></linearGradient></defs><rect width="1000" height="633" fill="url(#g)"/><text x="500" y="320" font-family="system-ui,Arial,sans-serif" font-size="40" fill="#ffffff" text-anchor="middle" opacity="0.9">C Design</text></svg>`;
+        return new Response(request.method === 'HEAD' ? null : svg, {
+          status: 200,
+          headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=600' }
+        });
       }
     }
 
