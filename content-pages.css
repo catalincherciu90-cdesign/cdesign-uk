@@ -117,3 +117,12 @@
   .lc-check input{width:auto;margin:0}
   .lc-company{border-top:1px dashed var(--line);padding-top:14px;margin-bottom:2px}
   .mobile-menu .btn-quote{display:block;text-align:center;margin-top:22px;border-bottom:0;color:#fff}
+
+
+  /* FAQ accordion */
+  .faq-item, .faq-q{padding:0 !important}
+  .faq-item summary, .faq-q summary{list-style:none;cursor:pointer;padding:19px 24px;font-family:'Poppins',sans-serif;font-weight:600;color:var(--ink);font-size:1.04rem;line-height:1.35;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .faq-item summary::-webkit-details-marker, .faq-q summary::-webkit-details-marker{display:none}
+  .faq-item summary::after, .faq-q summary::after{content:'+';flex:none;font-weight:400;color:var(--teal-dk);font-size:1.5rem;line-height:1;transition:transform .2s}
+  .faq-item[open] summary::after, .faq-q[open] summary::after{content:'\2013'}
+  .faq-item p, .faq-q p{margin:0;padding:0 24px 19px}

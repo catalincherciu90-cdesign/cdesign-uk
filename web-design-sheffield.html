@@ -163,6 +163,14 @@
   .lc-check input{width:auto;margin:0}
   .lc-company{border-top:1px dashed var(--line);padding-top:14px;margin-bottom:2px}
   .mobile-menu .btn-quote{display:block;text-align:center;margin-top:22px;border-bottom:0;color:#fff}
+
+  /* FAQ accordion */
+  .faq-item, .faq-q{padding:0 !important}
+  .faq-item summary, .faq-q summary{list-style:none;cursor:pointer;padding:19px 24px;font-family:'Poppins',sans-serif;font-weight:600;color:var(--ink);font-size:1.04rem;line-height:1.35;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .faq-item summary::-webkit-details-marker, .faq-q summary::-webkit-details-marker{display:none}
+  .faq-item summary::after, .faq-q summary::after{content:'+';flex:none;font-weight:400;color:var(--teal-dk);font-size:1.5rem;line-height:1;transition:transform .2s}
+  .faq-item[open] summary::after, .faq-q[open] summary::after{content:'\2013'}
+  .faq-item p, .faq-q p{margin:0;padding:0 24px 19px}
 </style>
 <script type="application/ld+json">
 {
@@ -411,12 +419,12 @@
     <div class="cat-inner">
       <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3M12 17h.01"/></svg></div><h2>Sheffield web design — FAQs</h2></div>
       <div class="faq-wrap">
-        <div class="faq-item"><h3>Which parts of Sheffield do you cover?</h3><p>Everywhere from the city centre and Kelham Island to Ecclesall Road, Hillsborough, Crookes and Nether Edge, plus nearby Rotherham, Barnsley, Chesterfield and Doncaster. The whole process works by phone, email and video call, so your location in Sheffield is never an issue.</p></div>
-        <div class="faq-item"><h3>How much does web design in Sheffield cost?</h3><p>Our Sheffield websites start from £300 for a smart brochure site, with most small-business projects landing in the £300–£1,500+VAT range depending on pages and features. E-commerce and custom web apps are quoted individually. You always get a fixed price up front — no surprises.</p></div>
-        <div class="faq-item"><h3>How long does it take to build a website for my Sheffield business?</h3><p>Most standard brochure sites go live in around 14 days once we have your content and branding. Larger e-commerce and bespoke builds take longer, and we'll give you a clear timeline before we start.</p></div>
-        <div class="faq-item"><h3>Do you only work with businesses in Sheffield city centre?</h3><p>Not at all. We work with businesses right across Sheffield and the wider South Yorkshire area, including Rotherham, Barnsley and Doncaster. Most of our work is done remotely, and we're happy to arrange a call or meeting when it helps.</p></div>
-        <div class="faq-item"><h3>Will my new website help me get found by local Sheffield customers?</h3><p>Yes. Every site we build includes local SEO foundations — clean structure, fast loading, mobile-friendly pages and Google Business Profile optimisation — so Sheffield customers can find you when they search for your services nearby.</p></div>
-        <div class="faq-item"><h3>Can you redesign or take over my existing Sheffield website?</h3><p>Absolutely. We regularly redesign dated sites and take over builds started elsewhere. We'll review what you have, keep what works, and modernise the rest with a fast, easy-to-manage WordPress site — plus ongoing maintenance if you'd like it.</p></div>
+        <details class="faq-item"><summary>Which parts of Sheffield do you cover?</summary><p>Everywhere from the city centre and Kelham Island to Ecclesall Road, Hillsborough, Crookes and Nether Edge, plus nearby Rotherham, Barnsley, Chesterfield and Doncaster. The whole process works by phone, email and video call, so your location in Sheffield is never an issue.</p></details>
+        <details class="faq-item"><summary>How much does web design in Sheffield cost?</summary><p>Our Sheffield websites start from £300 for a smart brochure site, with most small-business projects landing in the £300–£1,500+VAT range depending on pages and features. E-commerce and custom web apps are quoted individually. You always get a fixed price up front — no surprises.</p></details>
+        <details class="faq-item"><summary>How long does it take to build a website for my Sheffield business?</summary><p>Most standard brochure sites go live in around 14 days once we have your content and branding. Larger e-commerce and bespoke builds take longer, and we'll give you a clear timeline before we start.</p></details>
+        <details class="faq-item"><summary>Do you only work with businesses in Sheffield city centre?</summary><p>Not at all. We work with businesses right across Sheffield and the wider South Yorkshire area, including Rotherham, Barnsley and Doncaster. Most of our work is done remotely, and we're happy to arrange a call or meeting when it helps.</p></details>
+        <details class="faq-item"><summary>Will my new website help me get found by local Sheffield customers?</summary><p>Yes. Every site we build includes local SEO foundations — clean structure, fast loading, mobile-friendly pages and Google Business Profile optimisation — so Sheffield customers can find you when they search for your services nearby.</p></details>
+        <details class="faq-item"><summary>Can you redesign or take over my existing Sheffield website?</summary><p>Absolutely. We regularly redesign dated sites and take over builds started elsewhere. We'll review what you have, keep what works, and modernise the rest with a fast, easy-to-manage WordPress site — plus ongoing maintenance if you'd like it.</p></details>
       </div>
     </div>
   </section>
