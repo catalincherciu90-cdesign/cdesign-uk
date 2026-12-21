@@ -3,10 +3,8 @@ function escHtml(s) {
 }
 
 // ── Runtime footer unification (single source of truth) ──────────────
-// PILOT: paths whose footer is replaced at the edge with the canonical one.
-// Expand this set once verified; eventually cover all site pages.
-const FOOTER_PILOT_PATHS = new Set(['/web-design-wakefield']);
-
+// The canonical footer is injected into every HTML page that has a
+// <footer class="site-footer"> — edit it here once and it changes everywhere.
 const CANONICAL_FOOTER_INNER = `
     <div class="footer-inner">
       <div class="f-brand">
@@ -69,9 +67,8 @@ const CANONICAL_FOOTER_INNER = `
   `;
 
 // Replace the footer of selected pages with the canonical one, at the edge.
-function unifyFooter(resp, path) {
+function unifyFooter(resp) {
   try {
-    if (!FOOTER_PILOT_PATHS.has(path)) return resp;
     const ct = resp.headers.get('Content-Type') || '';
     if (!ct.includes('text/html')) return resp;
     return new HTMLRewriter().on('footer.site-footer', {
@@ -2605,7 +2602,7 @@ export default {
     if (path === '/blog' || path === '/blog/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/blog.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
     }
 
     if (/^\/blog\/[^/]+$/.test(path) && request.method === 'GET') {
@@ -2686,7 +2683,7 @@ export default {
     if (path === '/services' || path === '/services/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/services.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
     }
 
     // Dedicated SEO service landing pages: /services/<slug>
@@ -2696,7 +2693,7 @@ export default {
       if (SERVICE_PAGES.includes(slug)) {
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/services/' + slug + '.html';
-        return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+        return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
       }
     }
 
@@ -2707,20 +2704,20 @@ export default {
       if (BUNDLE_PAGES.includes(slug)) {
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/' + slug + '.html';
-        return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+        return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
       }
     }
 
     if (path === '/pricing' || path === '/pricing/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/pricing.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
     }
 
     if (path === '/demos' || path === '/demos/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/demos.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
     }
 
     // £200 Launch Offer retired — send any old links/ads to the current package.
@@ -2732,14 +2729,14 @@ export default {
       if (!authed && !(await promoPagePublished(env, 'referral'))) return promoDraft404();
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/referral.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
     }
 
     if (path === '/giveaway' || path === '/giveaway/') {
       if (!authed && !(await promoPagePublished(env, 'giveaway'))) return promoDraft404();
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/giveaway.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
     }
 
     // Local SEO city landing pages: /web-design-<city>
@@ -2749,7 +2746,7 @@ export default {
       if (CITY_PAGES.includes(slug)) {
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/' + slug + '.html';
-        return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)), path);
+        return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
       }
     }
 
@@ -2763,7 +2760,7 @@ export default {
     if (path === '/privacy-policy' || path === '/privacy-policy/') {
       const assetUrl = new URL(request.url);
       assetUrl.pathname = '/privacy-policy.html';
-      return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+      return unifyFooter(await env.ASSETS.fetch(new Request(assetUrl.toString(), request)));
     }
 
     // ── AUTH ──────────────────────────────────────────────────
@@ -6241,7 +6238,7 @@ Title requirements:
           env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString())),
           env.PROGRAMARI.get('__site_settings__')
         ]);
-        if (!settingsRaw) return htmlResp;
+        if (!settingsRaw) return unifyFooter(htmlResp);
         const settings = JSON.parse(settingsRaw);
         let html = await htmlResp.text();
         function injectText(h, id, tag, value) {
@@ -6261,8 +6258,8 @@ Title requirements:
         html = injectText(html, 'portofoliu-sub-el',  'p',  settings.portSub);
         html = injectText(html, 'testi-heading',      'h2', settings.testiTitle);
         html = injectText(html, 'contact-heading',    'h2', settings.contactTitle);
-        return new Response(html, { headers: { ...SEC_HEADERS, 'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'no-cache, no-store, must-revalidate' } });
-      } catch { return env.ASSETS.fetch(request); }
+        return unifyFooter(new Response(html, { headers: { ...SEC_HEADERS, 'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'no-cache, no-store, must-revalidate' } }));
+      } catch { return unifyFooter(await env.ASSETS.fetch(request)); }
     }
 
     // Fallthrough — servește fișierele statice cu security headers
@@ -6271,7 +6268,7 @@ Title requirements:
     if (ct.includes('text/html')) {
       const newHeaders = new Headers(assetResp.headers);
       Object.entries(SEC_HEADERS).forEach(([k, v]) => newHeaders.set(k, v));
-      return new Response(assetResp.body, { status: assetResp.status, headers: newHeaders });
+      return unifyFooter(new Response(assetResp.body, { status: assetResp.status, headers: newHeaders }));
     }
     return assetResp;
   },
