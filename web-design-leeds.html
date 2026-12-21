@@ -263,6 +263,14 @@
   .lc-check input{width:auto;margin:0}
   .lc-company{border-top:1px dashed var(--line);padding-top:14px;margin-bottom:2px}
   .mobile-menu .btn-quote{display:block;text-align:center;margin-top:22px;border-bottom:0;color:#fff}
+
+  /* FAQ accordion */
+  .faq-item, .faq-q{padding:0 !important}
+  .faq-item summary, .faq-q summary{list-style:none;cursor:pointer;padding:19px 24px;font-family:'Poppins',sans-serif;font-weight:600;color:var(--ink);font-size:1.04rem;line-height:1.35;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .faq-item summary::-webkit-details-marker, .faq-q summary::-webkit-details-marker{display:none}
+  .faq-item summary::after, .faq-q summary::after{content:'+';flex:none;font-weight:400;color:var(--teal-dk);font-size:1.5rem;line-height:1;transition:transform .2s}
+  .faq-item[open] summary::after, .faq-q[open] summary::after{content:'\2013'}
+  .faq-item p, .faq-q p{margin:0;padding:0 24px 19px}
 </style>
 </head>
 <body>
@@ -408,27 +416,12 @@
     <div class="cat-inner">
       <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.5 1.5c0 1.7-2 2-2 3.5M12 17h.01"/></svg></div><h2>Web design in Leeds — FAQs</h2></div>
       <div class="faq-list">
-        <div class="faq-item"><h3>Which parts of Leeds do you cover?</h3><p>All of it — from the city centre and Wellington Place to Headingley, Chapel Allerton, Horsforth, Roundhay, Morley and Pudsey, plus nearby Bradford, Wakefield and Harrogate. Most of the work is done by phone, email and video call, so where you are in Leeds is never a problem.</p></div>
-        <div class="faq-item">
-          <h3>Do you work with businesses in Leeds?</h3>
-          <p>Yes. We work with businesses right across Leeds and the wider Yorkshire area, including Bradford, Wakefield and Harrogate. Whether you're a shop in the city centre, a trade in Headingley or a growing firm out towards Wetherby, we build websites that bring in local enquiries. Most of the process is handled by phone, email and video call, so it's quick and easy wherever you're based.</p>
-        </div>
-        <div class="faq-item">
-          <h3>How much does a website cost?</h3>
-          <p>We keep pricing honest and fixed, starting from £300 for a smaller website. The final cost depends on how many pages you need and features such as e-commerce, booking systems or online payments. You'll always get a clear, fixed quote up front with no hidden extras, so you know exactly what you're paying before we start.</p>
-        </div>
-        <div class="faq-item">
-          <h3>How long does it take to build a website?</h3>
-          <p>Most Leeds websites we build go live in around 14 days once we have your content and images. Simple sites can be quicker, while larger e-commerce or custom projects take a little longer. We'll agree a realistic timeline at the start and keep you updated at every stage.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Do you do local SEO for Leeds?</h3>
-          <p>Yes. Every site is built to be found on Google, and we offer local SEO to help you rank for searches in Leeds and nearby areas like Bradford, Wakefield and Harrogate. That includes optimising your Google Business Profile, local keywords and on-page SEO so nearby customers find you first.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can you redesign my existing site?</h3>
-          <p>Absolutely. If your current website looks dated, loads slowly or doesn't work well on mobile, we can redesign it while keeping what already works. We'll modernise the design, improve speed and make sure it's easy for you to update, without losing your existing Google rankings.</p>
-        </div>
+        <details class="faq-item"><summary>Which parts of Leeds do you cover?</summary><p>All of it — from the city centre and Wellington Place to Headingley, Chapel Allerton, Horsforth, Roundhay, Morley and Pudsey, plus nearby Bradford, Wakefield and Harrogate. Most of the work is done by phone, email and video call, so where you are in Leeds is never a problem.</p></details>
+        <details class="faq-item"><summary>Do you work with businesses in Leeds?</summary><p>Yes. We work with businesses right across Leeds and the wider Yorkshire area, including Bradford, Wakefield and Harrogate. Whether you're a shop in the city centre, a trade in Headingley or a growing firm out towards Wetherby, we build websites that bring in local enquiries. Most of the process is handled by phone, email and video call, so it's quick and easy wherever you're based.</p></details>
+        <details class="faq-item"><summary>How much does a website cost?</summary><p>We keep pricing honest and fixed, starting from £300 for a smaller website. The final cost depends on how many pages you need and features such as e-commerce, booking systems or online payments. You'll always get a clear, fixed quote up front with no hidden extras, so you know exactly what you're paying before we start.</p></details>
+        <details class="faq-item"><summary>How long does it take to build a website?</summary><p>Most Leeds websites we build go live in around 14 days once we have your content and images. Simple sites can be quicker, while larger e-commerce or custom projects take a little longer. We'll agree a realistic timeline at the start and keep you updated at every stage.</p></details>
+        <details class="faq-item"><summary>Do you do local SEO for Leeds?</summary><p>Yes. Every site is built to be found on Google, and we offer local SEO to help you rank for searches in Leeds and nearby areas like Bradford, Wakefield and Harrogate. That includes optimising your Google Business Profile, local keywords and on-page SEO so nearby customers find you first.</p></details>
+        <details class="faq-item"><summary>Can you redesign my existing site?</summary><p>Absolutely. If your current website looks dated, loads slowly or doesn't work well on mobile, we can redesign it while keeping what already works. We'll modernise the design, improve speed and make sure it's easy for you to update, without losing your existing Google rankings.</p></details>
       </div>
     </div>
   </section>

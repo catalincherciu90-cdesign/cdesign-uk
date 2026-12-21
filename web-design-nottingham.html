@@ -159,6 +159,14 @@
   .lc-check input{width:auto;margin:0}
   .lc-company{border-top:1px dashed var(--line);padding-top:14px;margin-bottom:2px}
   .mobile-menu .btn-quote{display:block;text-align:center;margin-top:22px;border-bottom:0;color:#fff}
+
+  /* FAQ accordion */
+  .faq-item, .faq-q{padding:0 !important}
+  .faq-item summary, .faq-q summary{list-style:none;cursor:pointer;padding:19px 24px;font-family:'Poppins',sans-serif;font-weight:600;color:var(--ink);font-size:1.04rem;line-height:1.35;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .faq-item summary::-webkit-details-marker, .faq-q summary::-webkit-details-marker{display:none}
+  .faq-item summary::after, .faq-q summary::after{content:'+';flex:none;font-weight:400;color:var(--teal-dk);font-size:1.5rem;line-height:1;transition:transform .2s}
+  .faq-item[open] summary::after, .faq-q[open] summary::after{content:'\2013'}
+  .faq-item p, .faq-q p{margin:0;padding:0 24px 19px}
 </style>
 <script type="application/ld+json">
 {
@@ -399,12 +407,12 @@
     <div class="cat-inner">
       <div class="cat-head"><div class="cat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3M12 17h.01"/></svg></div><h2>Frequently asked questions</h2></div>
       <div class="faq-wrap">
-        <div class="faq-item"><h3>Which parts of Nottingham do you cover?</h3><p>All of it — the city centre, Hockley and the Lace Market, plus West Bridgford, Beeston, Sherwood and Mapperley, and nearby Derby, Mansfield and Long Eaton. Everything is handled by phone, email and video call, so wherever you are in Nottingham, working together is easy.</p></div>
-        <div class="faq-item"><h3>How much does web design cost for a Nottingham business?</h3><p>Our websites for Nottingham businesses start from £300 for a focused brochure site, with most small-business projects landing in the mid-hundreds to low-thousands depending on the number of pages and features. We give you a fixed quote up front, so there are no surprises. See our <a href="/pricing">pricing page</a> for full details.</p></div>
-        <div class="faq-item"><h3>How long does it take to build a website?</h3><p>A typical small-business website in Nottingham goes live in around 14 days from the point we have your content and branding. Larger e-commerce or custom builds take longer, and we agree a clear timeline with you before we start.</p></div>
-        <div class="faq-item"><h3>Do you meet clients in person around Nottingham?</h3><p>We work with businesses across Nottingham, Mansfield, Derby and the wider East Midlands. Most of our work happens remotely by video call and email, which keeps costs down, but we're happy to arrange a face-to-face meeting locally when it helps.</p></div>
-        <div class="faq-item"><h3>Can you help my Nottingham business rank higher on Google?</h3><p>Yes. Every site we build includes solid on-page and technical SEO foundations, and we offer local SEO to help you get found by customers searching in Nottingham and nearby towns like Mansfield. We can also optimise your Google Business Profile.</p></div>
-        <div class="faq-item"><h3>Will my website work on mobile phones?</h3><p>Absolutely. Every website we design is mobile-first and tested across phones, tablets and desktops, so your Nottingham customers get a fast, flawless experience wherever they are in the East Midlands.</p></div>
+        <details class="faq-item"><summary>Which parts of Nottingham do you cover?</summary><p>All of it — the city centre, Hockley and the Lace Market, plus West Bridgford, Beeston, Sherwood and Mapperley, and nearby Derby, Mansfield and Long Eaton. Everything is handled by phone, email and video call, so wherever you are in Nottingham, working together is easy.</p></details>
+        <details class="faq-item"><summary>How much does web design cost for a Nottingham business?</summary><p>Our websites for Nottingham businesses start from £300 for a focused brochure site, with most small-business projects landing in the mid-hundreds to low-thousands depending on the number of pages and features. We give you a fixed quote up front, so there are no surprises. See our <a href="/pricing">pricing page</a> for full details.</p></details>
+        <details class="faq-item"><summary>How long does it take to build a website?</summary><p>A typical small-business website in Nottingham goes live in around 14 days from the point we have your content and branding. Larger e-commerce or custom builds take longer, and we agree a clear timeline with you before we start.</p></details>
+        <details class="faq-item"><summary>Do you meet clients in person around Nottingham?</summary><p>We work with businesses across Nottingham, Mansfield, Derby and the wider East Midlands. Most of our work happens remotely by video call and email, which keeps costs down, but we're happy to arrange a face-to-face meeting locally when it helps.</p></details>
+        <details class="faq-item"><summary>Can you help my Nottingham business rank higher on Google?</summary><p>Yes. Every site we build includes solid on-page and technical SEO foundations, and we offer local SEO to help you get found by customers searching in Nottingham and nearby towns like Mansfield. We can also optimise your Google Business Profile.</p></details>
+        <details class="faq-item"><summary>Will my website work on mobile phones?</summary><p>Absolutely. Every website we design is mobile-first and tested across phones, tablets and desktops, so your Nottingham customers get a fast, flawless experience wherever they are in the East Midlands.</p></details>
       </div>
     </div>
   </section>
