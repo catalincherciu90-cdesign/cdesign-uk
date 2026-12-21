@@ -9,12 +9,15 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TB9SZT1PVZ"></script>
 <script>gtag('js',new Date());gtag('config','G-TB9SZT1PVZ',{anonymize_ip:true});</script>
 <script src="/analytics.js" defer></script>
-<title>Web Design Preston | C Design — Websites in Lancashire</title>
+<title>Web Design Preston | Websites from £300 | C Design</title>
 <meta name="description" content="Web design in Preston from £300 — fast, easy-to-manage websites for businesses across Preston & central Lancashire, live in ~14 days. Free quote from C Design.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/web-design-preston">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/web-design-preston">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/web-design-preston">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/web-design-preston">
 <meta property="og:title" content="Web Design Preston | C Design">
 <meta property="og:description" content="Fast, modern websites for Preston & Lancashire businesses from £300, launched in ~14 days.">
@@ -526,7 +529,7 @@
           body: JSON.stringify({ name:name, phone:phone, service: f.getAttribute('data-service') || 'Web Design (page)', message: body }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.lc-success').style.display='block';
               f.querySelector('.lc-note').style.display='none';
               btn.style.display='none';

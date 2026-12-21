@@ -13,8 +13,11 @@
 <meta name="description" content="Website Hosting & Maintenance UK by C Design: managed hosting, Cloudflare CDN, SSL, backups, speed optimisation and monthly care plans with ongoing support.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/services/hosting-maintenance">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/services/hosting-maintenance">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/services/hosting-maintenance">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/services/hosting-maintenance">
 <meta property="og:title" content="Website Hosting & Maintenance UK | C Design">
 <meta property="og:description" content="Managed hosting, Cloudflare CDN, SSL, backups, speed optimisation and monthly website care plans with ongoing support and updates.">
@@ -455,7 +458,7 @@
           body: JSON.stringify({ name:name, phone:phone, service: f.getAttribute('data-service') || 'Web Design (page)', message: body }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.lc-success').style.display='block';
               f.querySelector('.lc-note').style.display='none';
               btn.style.display='none';

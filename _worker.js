@@ -2561,7 +2561,7 @@ export default {
         if (demo.kind === 'html') {
           const html = await env.PROGRAMARI.get('__demo_html__' + demo.id);
           if (html == null) return notFound();
-          return new Response(html, { headers: { 'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'public,max-age=120' } });
+          return new Response(html, { headers: { 'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'public,max-age=120', 'Content-Security-Policy': "sandbox allow-scripts allow-forms allow-popups allow-modals allow-popups-to-escape-sandbox" } });
         }
 
         // Custom uploaded ZIP site (multi-file)
@@ -2577,7 +2577,10 @@ export default {
           if (!entry) return notFound();
           const bytes = await zipExtract(zipBuf, entry);
           if (!bytes) return notFound();
-          return new Response(bytes, { headers: { 'Content-Type': ctypeFor(fileName), 'Cache-Control': 'public,max-age=120' } });
+          const zct = ctypeFor(fileName);
+          const zhdrs = { 'Content-Type': zct, 'Cache-Control': 'public,max-age=120' };
+          if (zct.includes('text/html')) zhdrs['Content-Security-Policy'] = "sandbox allow-scripts allow-forms allow-popups allow-modals allow-popups-to-escape-sandbox";
+          return new Response(bytes, { headers: zhdrs });
         }
 
         // AI-generated demo — load any uploaded photos first (applies to every layout)
@@ -2912,11 +2915,14 @@ export default {
     if (path.startsWith('/api/booking/') && request.method === 'PATCH') {
       if (!can(authed, 'bookings')) return json({ error: 'Unauthorised' }, 401);
       const id = path.replace('/api/booking/', '');
+      if (!/^booking_\d+_[a-z0-9]+$/.test(id)) return json({ error: 'Invalid id' }, 400);
       const raw = await env.PROGRAMARI.get(id);
       if (!raw) return json({ error: 'Not found' }, 404);
-      const { status } = await request.json();
+      let patchBody; try { patchBody = await request.json(); } catch { return json({ error: 'Invalid body' }, 400); }
+      const ALLOWED_BOOKING_STATUS = ['nou', 'confirmat', 'anulat', 'finalizat', 'contactat'];
+      if (!ALLOWED_BOOKING_STATUS.includes(patchBody.status)) return json({ error: 'Invalid status' }, 400);
       const booking = JSON.parse(raw);
-      booking.status = status;
+      booking.status = patchBody.status;
       await env.PROGRAMARI.put(id, JSON.stringify(booking));
       return json({ success: true });
     }
@@ -2957,9 +2963,10 @@ export default {
     if (path.startsWith('/api/messages/') && request.method === 'PATCH') {
       if (!can(authed, 'messages')) return json({ error: 'Unauthorised' }, 401);
       const id = path.replace('/api/messages/', '');
+      if (!/^msg_\d+_[a-z0-9]+$/.test(id)) return json({ error: 'Invalid id' }, 400);
       const raw = await env.PROGRAMARI.get(id);
       if (!raw) return json({ error: 'Not found' }, 404);
-      const body = await request.json();
+      let body; try { body = await request.json(); } catch { return json({ error: 'Invalid body' }, 400); }
       const m = JSON.parse(raw);
       if (typeof body.read === 'boolean') m.read = body.read;
       await env.PROGRAMARI.put(id, JSON.stringify(m));
@@ -2969,6 +2976,7 @@ export default {
     if (path.startsWith('/api/messages/') && request.method === 'DELETE') {
       if (!can(authed, 'messages')) return json({ error: 'Unauthorised' }, 401);
       const id = path.replace('/api/messages/', '');
+      if (!/^msg_\d+_[a-z0-9]+$/.test(id)) return json({ error: 'Invalid id' }, 400);
       await env.PROGRAMARI.delete(id);
       const raw = await env.PROGRAMARI.get('__messages__');
       const idx = raw ? JSON.parse(raw) : [];
@@ -5297,7 +5305,7 @@ Title requirements:
       if (!can(authed, 'media') && !can(authed, 'social') && !can(authed, 'promotions')) return json({ error: 'Unauthorised' }, 401);
       try {
         const ct = request.headers.get('Content-Type') || '';
-        const isImg = ct.startsWith('image/');
+        const isImg = ['image/png','image/jpeg','image/webp','image/gif'].includes(ct);
         const isVid = ct === 'video/mp4' || ct === 'video/webm';
         if (!isImg && !isVid) return json({ error: 'Only images or MP4/WebM video are accepted' }, 400);
         const buf = await request.arrayBuffer();
@@ -5319,7 +5327,7 @@ Title requirements:
         if (!obj.value) return new Response('Not found', { status: 404 });
         const ct = (obj.metadata && obj.metadata.ct) || 'image/jpeg';
         return new Response(obj.value, {
-          headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=31536000', ...getCors(request) }
+          headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=31536000', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "sandbox", ...getCors(request) }
         });
       } catch { return new Response('Error', { status: 500 }); }
     }
@@ -5353,7 +5361,7 @@ Title requirements:
       if (!can(authed, 'social')) return json({ error: 'Unauthorised' }, 401);
       try {
         const ct = request.headers.get('Content-Type') || '';
-        const isImg = ct.startsWith('image/');
+        const isImg = ['image/png','image/jpeg','image/webp','image/gif'].includes(ct);
         const isVid = ct === 'video/mp4' || ct === 'video/webm';
         if (!isImg && !isVid) return json({ error: 'Only images or MP4/WebM video are accepted' }, 400);
         const buf = await request.arrayBuffer();
@@ -5374,7 +5382,7 @@ Title requirements:
         if (!obj.value) return new Response('Not found', { status: 404 });
         const ct = (obj.metadata && obj.metadata.ct) || 'image/jpeg';
         return new Response(obj.value, {
-          headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=31536000', ...getCors(request) }
+          headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=31536000', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "sandbox", ...getCors(request) }
         });
       } catch { return new Response('Error', { status: 500 }); }
     }

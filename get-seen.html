@@ -13,8 +13,11 @@
 <meta name="description" content="Get your business seen: Facebook and Instagram setup, ongoing posts and banners, and professional logo and branding for UK small businesses. Look the part and get noticed.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/get-seen">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/get-seen">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/get-seen">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/get-seen">
 <meta property="og:title" content="Get Your Business Seen — C Design">
 <meta property="og:description" content="Social media setup, posts and banners, and logo and branding that make your UK business look professional and get noticed.">
@@ -465,7 +468,7 @@
           body: JSON.stringify({ name:name, phone:phone, service: f.getAttribute('data-service') || 'Web Design (page)', message: body }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.lc-success').style.display='block';
               f.querySelector('.lc-note').style.display='none';
               btn.style.display='none';

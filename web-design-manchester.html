@@ -9,12 +9,15 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TB9SZT1PVZ"></script>
 <script>gtag('js',new Date());gtag('config','G-TB9SZT1PVZ',{anonymize_ip:true});</script>
 <script src="/analytics.js" defer></script>
-<title>Web Design Manchester | Affordable Websites — C Design</title>
+<title>Web Design Manchester | Websites from £300 | C Design</title>
 <meta name="description" content="Web design in Manchester from £300 — fast, mobile-friendly websites for businesses across Greater Manchester, from the Northern Quarter to Salford. Live in ~14 days. Free quote.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://c-designs.uk/web-design-manchester">
+<link rel="alternate" hreflang="en-GB" href="https://c-designs.uk/web-design-manchester">
+<link rel="alternate" hreflang="x-default" href="https://c-designs.uk/web-design-manchester">
 <link rel="icon" type="image/png" href="/logo-c-design.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://c-designs.uk/web-design-manchester">
 <meta property="og:title" content="Web Design Manchester | C Design">
 <meta property="og:description" content="Bespoke, fast websites for Manchester & Greater Manchester businesses. Honest fixed pricing from £300. Get a free quote from your local web designer.">
@@ -526,7 +529,7 @@
           body: JSON.stringify({ name:name, phone:phone, service: f.getAttribute('data-service') || 'Web Design (page)', message: body }) })
           .then(function(r){ return r.json(); })
           .then(function(d){
-            if(d && d.success){
+            if(d && d.success){ try{gtag('event','generate_lead',{form_location:(f.getAttribute('data-service')||'form')});}catch(e){}
               f.querySelector('.lc-success').style.display='block';
               f.querySelector('.lc-note').style.display='none';
               btn.style.display='none';

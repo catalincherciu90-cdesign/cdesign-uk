@@ -11,6 +11,3 @@ Disallow: /*.json$
 
 # Sitemap
 Sitemap: https://c-designs.uk/sitemap.xml
-
-# Recommended crawl-delay
-Crawl-delay: 10
