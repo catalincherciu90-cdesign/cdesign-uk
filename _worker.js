@@ -2589,6 +2589,39 @@ export default {
 
     if (request.method === 'OPTIONS') return new Response(null, { headers: getCors(request) });
 
+    // ── PORTFOLIO THUMBNAILS (/work/<slug>.jpg) ───────────────────
+    // Serve the real hero photo of each live demo as the gallery thumbnail.
+    // Cloudflare's edge fetches the Unsplash source (cropped to the card
+    // ratio) and caches it; if anything fails we fall through to the static
+    // placeholder file so the gallery never breaks.
+    if ((request.method === 'GET' || request.method === 'HEAD') && path.startsWith('/work/') && path.endsWith('.jpg')) {
+      const WORK_PHOTOS = {
+        'bella-cucina': 'photo-1414235077428-338989a2e8c0',
+        'urban-threads': 'photo-1483985988355-763728e1935b',
+        'brightsmile-dental': 'photo-1629909613654-28e377c37b09',
+        'my-barbershop': 'photo-1503951914875-452162b0f3f1',
+        'my-gym': 'photo-1534438327276-14e5300c3a48',
+        'my-law-firm': 'photo-1589829545856-d10d557cf95f',
+        'my-construction': 'photo-1541888946425-d81bb19240f5',
+        'my-estate-agency': 'photo-1512917774080-9991f1c4c750',
+        'my-spa': 'photo-1540555700478-4be289fbecef',
+      };
+      const slug = path.slice(6, -4);
+      const pid = WORK_PHOTOS[slug];
+      if (pid) {
+        try {
+          const src = `https://images.unsplash.com/${pid}?auto=format&fit=crop&crop=entropy&w=1000&h=633&q=72`;
+          const up = await fetch(src, { cf: { cacheEverything: true, cacheTtl: 2592000 } });
+          if (up.ok) {
+            const h = new Headers();
+            h.set('Content-Type', up.headers.get('Content-Type') || 'image/jpeg');
+            h.set('Cache-Control', 'public, max-age=2592000, immutable');
+            return new Response(request.method === 'HEAD' ? null : up.body, { status: 200, headers: h });
+          }
+        } catch { /* fall through to static placeholder */ }
+      }
+    }
+
     // Authenticated identity (master token or session token), or null. Used by all admin routes.
     const authed = await getAuth(url, env, request);
 
