@@ -77,9 +77,24 @@ function unifyShell(resp, path) {
     return new HTMLRewriter()
       .on('footer.site-footer', { element(el) { el.setInnerContent(CANONICAL_FOOTER_INNER, { html: true }); } })
       .on('nav.nav-menu', { element(el) { el.setInnerContent(canonicalNavMenu(path), { html: true }); } })
+      .on('nav.mobile-menu', { element(el) { el.setInnerContent(CANONICAL_MOBILE_MENU, { html: true }); } })
       .transform(resp);
   } catch (e) { return resp; }
 }
+
+// Canonical mobile menu. Keeps id="mmClose" so each page's existing
+// open/close JS keeps working; links mirror the desktop nav.
+const CANONICAL_MOBILE_MENU = `
+    <button class="mm-close" id="mmClose" aria-label="Close menu">&times;</button>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/complete-digitisation">Package</a>
+    <a href="/pricing">Plans &amp; Pricing</a>
+    <a href="/#about">About Us</a>
+    <a href="/blog">Blog</a>
+    <a href="#contact">Contact Us</a>
+    <a href="/pricing" class="btn-quote">Get Started</a>
+  `;
 
 // ── Nav menu with automatic active state ──
 function navActive(path) {
